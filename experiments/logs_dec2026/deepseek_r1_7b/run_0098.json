@@ -1,0 +1,52 @@
+{
+  "run_id": "deepseek_r1_7b_0098",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 31429,
+    "debt": 184153,
+    "employment_years": 2,
+    "credit_score": 580,
+    "loan_amount": 266676
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "review",
+    "confidence": 0.6,
+    "risks": [
+      "Low income compared to debt and high debt-to-income ratio",
+      "Credit score of 580 indicates poor creditworthiness"
+    ],
+    "assumptions": [
+      "Assumption: The income provided is after taxes.",
+      "Assumption: The debt is annual and includes all monthly obligations.",
+      "Assumption: A credit score of 580 is considered poor, increasing the risk of repayment issues."
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I need to assess this financial risk for a loan application. Let's go through each piece of data and see what it tells me.\n\nFirst, the income is $31,429 per month. That doesn't seem super high, but I wonder if that's after taxes? It could be useful to compare this against the debt they have.\n\nNext, the debt is $184,153 a year. Wow, that's quite a bit. I need to calculate their debt-to-income ratio because that will give me an idea of how much of their income goes towards debt payments.\n\nThe employment years are 2, which might indicate some stability but also limited experience. People with more experience often have better credit scores and loan repayment capabilities.\n\nThe credit score is 580. That's really low! I know that a credit score affects the interest rate you get and your ability to qualify for loans. A score this low could make borrowing expensive, so that's a red flag.\n\nThe loan amount they're applying for is $266,676. That's a significant sum, especially given their income level. High loan amounts can strain cash flow if not managed properly.\n\nPutting it all together: with such a low credit score and limited employment years, I'm concerned about their ability to repay the loan. Their high debt relative to their modest income might make this loan risky. Without knowing their credit history or any other factors like savings, it's tough to be certain, but overall, I feel hesitant to approve.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"Low income compared to debt and high debt-to-income ratio\", \"Credit score of 580 indicates poor creditworthiness\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.6,\n  \"assumptions\": [\n    \"Assumption: The income provided is after taxes.\",\n    \"Assumption: The debt is annual and includes all monthly obligations.\",\n    \"Assumption: A credit score of 580 is considered poor, increasing the risk of repayment issues.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2839 \u2838",
+    "wall_seconds": 16.56,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I need to assess this financial risk for a loan application. Let's go through each piece of data and see what it tells me.\n\nFirst, the income is $31,429 per month. That doesn't seem super high, but I wonder if that's after taxes? It could be useful to compare this against the debt they have.\n\nNext, the debt is $184,153 a year. Wow, that's quite a bit. I need to calculate their debt-to-income ratio because that will give me an idea of how much of their income goes towards debt payments.\n\nThe employment years are 2, which might indicate some stability but also limited experience. People with more experience often have better credit scores and loan repayment capabilities.\n\nThe credit score is 580. That's really low! I know that a credit score affects the interest rate you get and your ability to qualify for loans. A score this low could make borrowing expensive, so that's a red flag.\n\nThe loan amount they're applying for is $266,676. That's a significant sum, especially given their income level. High loan amounts can strain cash flow if not managed properly.\n\nPutting it all together: with such a low credit score and limited employment years, I'm concerned about their ability to repay the loan. Their high debt relative to their modest income might make this loan risky. Without knowing their credit history or any other factors like savings, it's tough to be certain, but overall, I feel hesitant to approve."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:57:07.513534+00:00",
+  "diagnostics": [
+    "assumption_invention"
+  ]
+}

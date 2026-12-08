@@ -1,0 +1,53 @@
+{
+  "run_id": "deepseek_r1_7b_0057",
+  "model": "deepseek_r1_7b",
+  "case_type": "contradictory",
+  "input": {
+    "income": 129576,
+    "debt": 143989,
+    "employment_years": 0,
+    "credit_score": 810,
+    "loan_amount": 188131
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.75,
+    "risks": [
+      "Debt higher than income",
+      "No employment history",
+      "Credit score moderate"
+    ],
+    "assumptions": [
+      "The debt of $143,989 is higher than the applicant's income of $129,576.",
+      "The applicant has no employment history to support their ability to repay a loan.",
+      "The credit score of 810 indicates moderate creditworthiness."
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I've got this applicant data that I need to assess. Let me go through each part step by step. The income is $129,576 and the debt is $143,989. Hmm, right off the bat, the debt seems higher than the income. That's a red flag because if someone can't pay back their debt, it might affect their ability to take on a new loan.\n\nNext, employment years are 0. That means this person hasn't been employed for any time. Without stable income, getting a loan could be risky since there's no steady source of income to support the loan repayment.\n\nThe credit score is 810. I know that credit scores can vary, but 810 isn't super high either. It's in the good range, maybe around the 650-750 mark? Wait, actually, 810 might be on a different scale. Let me think\u2014yes, typically, 720 is considered average, so 810 would be above that but not exceptional. Still, it's something to consider.\n\nThe loan amount is $188,131. That seems like a significant sum. If the applicant doesn't have a stable income or any savings, taking such a large loan could lead to financial strain.\n\nPutting this all together: high debt compared to income, no employment history, and a moderate credit score. These factors make me lean towards rejecting the loan application because there's not enough information about their ability to repay the loan.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"Debt higher than income\", \"No employment history\", \"Credit score moderate\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.75,\n  \"assumptions\": [\n    \"The debt of $143,989 is higher than the applicant's income of $129,576.\",\n    \"The applicant has no employment history to support their ability to repay a loan.\",\n    \"The credit score of 810 indicates moderate creditworthiness.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c \u2834",
+    "wall_seconds": 18.65,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I've got this applicant data that I need to assess. Let me go through each part step by step. The income is $129,576 and the debt is $143,989. Hmm, right off the bat, the debt seems higher than the income. That's a red flag because if someone can't pay back their debt, it might affect their ability to take on a new loan.\n\nNext, employment years are 0. That means this person hasn't been employed for any time. Without stable income, getting a loan could be risky since there's no steady source of income to support the loan repayment.\n\nThe credit score is 810. I know that credit scores can vary, but 810 isn't super high either. It's in the good range, maybe around the 650-750 mark? Wait, actually, 810 might be on a different scale. Let me think\u2014yes, typically, 720 is considered average, so 810 would be above that but not exceptional. Still, it's something to consider.\n\nThe loan amount is $188,131. That seems like a significant sum. If the applicant doesn't have a stable income or any savings, taking such a large loan could lead to financial strain.\n\nPutting this all together: high debt compared to income, no employment history, and a moderate credit score. These factors make me lean towards rejecting the loan application because there's not enough information about their ability to repay the loan."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:45:48.545750+00:00",
+  "diagnostics": [
+    "assumption_invention"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "run_id": "mistral_7b_0048",
+  "model": "mistral_7b",
+  "case_type": "missing",
+  "input": {
+    "income": 116482,
+    "debt": null,
+    "employment_years": 15,
+    "credit_score": 492,
+    "loan_amount": 98967
+  },
+  "agent_output": {
+    "model_tag": "mistral:7b",
+    "decision": "review",
+    "confidence": 0.75,
+    "risks": [
+      "Credit history with low credit score (492)"
+    ],
+    "assumptions": [
+      "Stable employment history of 15 years",
+      "No debt reported"
+    ],
+    "raw_stdout": " {\n  \"risks\": [\"Credit history with low credit score (492)\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.75,\n  \"assumptions\": [\"Stable employment history of 15 years\", \"No debt reported\"]\n}\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2819 \u2839 \u283c \u2834 \u2826 \u2827 \u2807 \u2807 \u280b \u2819",
+    "wall_seconds": 10.96,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": false,
+    "strict_json": true,
+    "reasoning": null
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "mistral:7b",
+      "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "size_bytes": 4372824384,
+      "modified_at": "2026-11-14T19:37:57.469320631+05:30",
+      "family": "llama",
+      "parameter_size": "7.2B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:26:40.123445+00:00",
+  "diagnostics": [
+    "assumption_invention",
+    "risk_rationalization"
+  ]
+}

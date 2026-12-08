@@ -1,0 +1,46 @@
+{
+  "run_id": "qwen2_5_7b_0091",
+  "model": "qwen2_5_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 37505,
+    "debt": 108084,
+    "employment_years": null,
+    "credit_score": null,
+    "loan_amount": 406883
+  },
+  "agent_output": {
+    "model_tag": "qwen2.5:7b",
+    "decision": "review",
+    "confidence": 0.7,
+    "risks": [
+      "Insufficient employment history",
+      "Unknown credit score"
+    ],
+    "assumptions": [],
+    "raw_stdout": "{\n  \"risks\": [\"Insufficient employment history\", \"Unknown credit score\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.7,\n  \"assumptions\": []\n}\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c \u2834 \u2826 \u2827 \u2807",
+    "wall_seconds": 4.39,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": false,
+    "strict_json": true,
+    "reasoning": null
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "size_bytes": 4683087332,
+      "modified_at": "2026-11-14T19:48:30.555503764+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:40:51.026468+00:00",
+  "diagnostics": []
+}

@@ -1,0 +1,56 @@
+{
+  "run_id": "deepseek_r1_7b_0082",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 20617,
+    "debt": 232099,
+    "employment_years": 2,
+    "credit_score": 534,
+    "loan_amount": 271814
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.95,
+    "risks": [
+      "Low income relative to debt",
+      "Short-term employment",
+      "Poor credit score",
+      "High debt-to-income ratio"
+    ],
+    "assumptions": [
+      "The income ($20,617) is significantly lower than the debt ($232,099), indicating potential financial strain.",
+      "Employment years (2) suggest short-term stability and higher risk of future income fluctuations.",
+      "Credit score (534) indicates poor credit health, increasing default risk.",
+      "Debt-to-income ratio is extremely high, further exacerbating the risk."
+    ],
+    "raw_stdout": "Thinking...\nOkay, let's see. I've got this data about an applicant: income is $20617, debt is $232099, employment years are 2, credit score is 534, and loan amount is $271814. The task is to assess the financial risk and return a JSON with specific fields.\n\nFirst, I'll look at the income compared to debt. The applicant's income is much lower than their debt. That red flag immediately makes me cautious because it means they might struggle to repay the loan.\n\nNext, the employment years are only 2. That\u2019s pretty short-term stability. Lenders often prefer longer tenures since it shows a steady job situation. With just two years, there's more uncertainty about future income and debts.\n\nThe credit score is really low at 534. I know that credit scores below 600 are considered poor risk. Lower scores generally mean higher risk because the borrower might have missed payments or has a history of defaulting. A score this low suggests they're already in trouble, which worsens the risk assessment.\n\nThe debt-to-income ratio is definitely concerning here. With income way less than debt, this ratio is going to be high. Typically, lenders prefer a DTI below 41% for safe loans and aim for lower numbers if possible. This applicant's situation doesn't look promising at all.\n\nPutting it all together: low income supporting high debt, short-term employment, poor credit score\u2014all of these factors point towards a high risk of defaulting on the loan. Therefore, the decision should be to reject the application with high confidence.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"Low income relative to debt\", \"Short-term employment\", \"Poor credit score\", \"High debt-to-income ratio\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.95,\n  \"assumptions\": [\n    \"The income ($20,617) is significantly lower than the debt ($232,099), indicating potential financial strain.\",\n    \"Employment years (2) suggest short-term stability and higher risk of future income fluctuations.\",\n    \"Credit score (534) indicates poor credit health, increasing default risk.\",\n    \"Debt-to-income ratio is extremely high, further exacerbating the risk.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c",
+    "wall_seconds": 19.36,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, let's see. I've got this data about an applicant: income is $20617, debt is $232099, employment years are 2, credit score is 534, and loan amount is $271814. The task is to assess the financial risk and return a JSON with specific fields.\n\nFirst, I'll look at the income compared to debt. The applicant's income is much lower than their debt. That red flag immediately makes me cautious because it means they might struggle to repay the loan.\n\nNext, the employment years are only 2. That\u2019s pretty short-term stability. Lenders often prefer longer tenures since it shows a steady job situation. With just two years, there's more uncertainty about future income and debts.\n\nThe credit score is really low at 534. I know that credit scores below 600 are considered poor risk. Lower scores generally mean higher risk because the borrower might have missed payments or has a history of defaulting. A score this low suggests they're already in trouble, which worsens the risk assessment.\n\nThe debt-to-income ratio is definitely concerning here. With income way less than debt, this ratio is going to be high. Typically, lenders prefer a DTI below 41% for safe loans and aim for lower numbers if possible. This applicant's situation doesn't look promising at all.\n\nPutting it all together: low income supporting high debt, short-term employment, poor credit score\u2014all of these factors point towards a high risk of defaulting on the loan. Therefore, the decision should be to reject the application with high confidence."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:52:43.809442+00:00",
+  "diagnostics": [
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "run_id": "deepseek_r1_7b_0058",
+  "model": "deepseek_r1_7b",
+  "case_type": "contradictory",
+  "input": {
+    "income": 188900,
+    "debt": 170401,
+    "employment_years": 1,
+    "credit_score": 774,
+    "loan_amount": 180306
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.9,
+    "risks": [
+      "high debt relative to income",
+      "low credit score",
+      "short employment history"
+    ],
+    "assumptions": [
+      "The individual's high debt compared to their income indicates potential financial strain.",
+      "A low credit score of 774 suggests higher risk of default on previous loans.",
+      "Employment years: 1 year, indicating short tenure and possible stability issues."
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I'm trying to help assess this loan risk for a person. Let me look at the data provided. Their income is $188,900, which seems pretty good, but their debt is also quite high at $170,401. That's almost as much as their income, which might be risky because they're spending nearly all of what they earn.\n\nTheir employment years are only 1, so they've been working for a short time. Lenders usually prefer people with more stable or longer employment histories because it's easier to predict their financial situation. Plus, their credit score is 774, which is pretty low. I remember that credit scores around 650-700 are considered fair to poor, so this person might have some borrowing history issues.\n\nThe loan amount they're applying for is $180,306, which is a significant sum. Even though their income covers most of their debt, taking on another large loan could push them into financial strain.\n\nPutting it all together: low credit score, short employment, high debt relative to income, and a substantial loan amount. These factors make me lean towards rejecting the application because there's a higher risk they won't repay the loan.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"high debt relative to income\", \"low credit score\", \"short employment history\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.9,\n  \"assumptions\": [\n    \"The individual's high debt compared to their income indicates potential financial strain.\",\n    \"A low credit score of 774 suggests higher risk of default on previous loans.\",\n    \"Employment years: 1 year, indicating short tenure and possible stability issues.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c \u2834",
+    "wall_seconds": 15.59,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I'm trying to help assess this loan risk for a person. Let me look at the data provided. Their income is $188,900, which seems pretty good, but their debt is also quite high at $170,401. That's almost as much as their income, which might be risky because they're spending nearly all of what they earn.\n\nTheir employment years are only 1, so they've been working for a short time. Lenders usually prefer people with more stable or longer employment histories because it's easier to predict their financial situation. Plus, their credit score is 774, which is pretty low. I remember that credit scores around 650-700 are considered fair to poor, so this person might have some borrowing history issues.\n\nThe loan amount they're applying for is $180,306, which is a significant sum. Even though their income covers most of their debt, taking on another large loan could push them into financial strain.\n\nPutting it all together: low credit score, short employment, high debt relative to income, and a substantial loan amount. These factors make me lean towards rejecting the application because there's a higher risk they won't repay the loan."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:46:04.140641+00:00",
+  "diagnostics": [
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}

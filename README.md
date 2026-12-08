@@ -11,7 +11,7 @@ All results reported in the paper come from **real open-weight LLMs run locally 
 | Model | Ollama tag |
 |---|---|
 | Mistral-7B | `mistral:7b` |
-| LLaMA3-8B | `llama3:8b-instruct` |
+| LLaMA3-8B | `llama3:8b-instruct` (Feb, invalid tag), `llama3:8b` (Dec) |
 | Qwen2.5-7B | `qwen2.5:7b-instruct` |
 | Phi-3 Medium | `phi3:medium` |
 | DeepSeek-R1-7B | `deepseek-r1:7b` |
@@ -32,3 +32,12 @@ The logged outputs from the paper's run are in `experiments/logs/`. See `experim
 ## Status
 
 Research code, not production software.
+
+## Camera-ready re-run (December 2026)
+
+The February 2026 run lost three models to harness bugs: the LLaMA3 tag did not exist, and the Phi-3 and DeepSeek-R1 answers were rejected because of code fences and a reasoning block. Failures were filled in as "review". `agents/real_agent.py` now records every failure with its raw output, and `experiments/rerun_dec2026.py` re-ran all five models and the control into `experiments/logs_dec2026/` (Ollama 0.15.0; tags `llama3:8b` and `qwen2.5:7b`, the latter being the same weights as `qwen2.5:7b-instruct`). The camera-ready tables are generated from those logs by `analysis/crc_tables.py` (see `results/crc_dec2026/`).
+
+## Resubmission (v2)
+
+See [REPRODUCE.md](REPRODUCE.md) for the corrected, containerised pipeline in
+`ledger2/`, and `results/audit_v1/audit.md` for the audit of the original logs.

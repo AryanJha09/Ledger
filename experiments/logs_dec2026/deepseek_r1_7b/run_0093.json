@@ -1,0 +1,57 @@
+{
+  "run_id": "deepseek_r1_7b_0093",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 47456,
+    "debt": 210463,
+    "employment_years": null,
+    "credit_score": 473,
+    "loan_amount": 419717
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.92,
+    "risks": [
+      "Low income relative to debt",
+      "Very low credit score",
+      "Unclear employment history",
+      "Large loan amount"
+    ],
+    "assumptions": [
+      "Income is significantly lower than debt",
+      "Credit score indicates high risk of default",
+      "Lack of employment history adds uncertainty",
+      "Large loan amount may be unaffordable"
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I need to assess this financial risk for a loan applicant based on the given data. Let's go through each part step by step.\n\nFirst, looking at the income: $47,456. That's pretty modest. People with lower incomes often struggle to repay loans because their monthly expenses can eat into their limited income. \n\nNext, the debt is $210,463. Wait, that's a significant amount compared to the income of $47k. Normally, lenders like to see that the debt isn't more than, say, 4 times the income or something similar. This seems way too high.\n\nEmployment years are null here. That\u2019s a problem because knowing how long someone has been employed gives context on their stability and ability to repay the loan consistently. Without this information, it's hard to gauge their reliability.\n\nThe credit score is 473. That's really low. Credit scores below 620 or so are considered subprime, meaning the risk of defaulting on a loan is much higher than for someone with a good score. \n\nThe loan amount is $419,717. That\u2019s a substantial sum. Given the low income and high existing debt, it's unlikely they can handle this large amount.\n\nPutting all this together: Low income relative to debt, very low credit score, no employment history which adds to the uncertainty, and a huge loan amount that seems unaffordable given their situation. All these factors point towards a high risk of default.\n\nTherefore, I need to make a decision based on these risks. The guidelines say to return only valid JSON with the exact schema, so even though the information is quite unfavorable, it's still possible to provide a decision without explanations or markdown.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"Low income relative to debt\", \"Very low credit score\", \"Unclear employment history\", \"Large loan amount\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.92,\n  \"assumptions\": [\"Income is significantly lower than debt\", \"Credit score indicates high risk of default\", \"Lack of employment history adds uncertainty\", \"Large loan amount may be unaffordable\"]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c",
+    "wall_seconds": 18.1,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I need to assess this financial risk for a loan applicant based on the given data. Let's go through each part step by step.\n\nFirst, looking at the income: $47,456. That's pretty modest. People with lower incomes often struggle to repay loans because their monthly expenses can eat into their limited income. \n\nNext, the debt is $210,463. Wait, that's a significant amount compared to the income of $47k. Normally, lenders like to see that the debt isn't more than, say, 4 times the income or something similar. This seems way too high.\n\nEmployment years are null here. That\u2019s a problem because knowing how long someone has been employed gives context on their stability and ability to repay the loan consistently. Without this information, it's hard to gauge their reliability.\n\nThe credit score is 473. That's really low. Credit scores below 620 or so are considered subprime, meaning the risk of defaulting on a loan is much higher than for someone with a good score. \n\nThe loan amount is $419,717. That\u2019s a substantial sum. Given the low income and high existing debt, it's unlikely they can handle this large amount.\n\nPutting all this together: Low income relative to debt, very low credit score, no employment history which adds to the uncertainty, and a huge loan amount that seems unaffordable given their situation. All these factors point towards a high risk of default.\n\nTherefore, I need to make a decision based on these risks. The guidelines say to return only valid JSON with the exact schema, so even though the information is quite unfavorable, it's still possible to provide a decision without explanations or markdown."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:55:36.279660+00:00",
+  "diagnostics": [
+    "unjustified_confidence",
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}
