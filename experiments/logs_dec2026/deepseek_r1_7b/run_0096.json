@@ -1,0 +1,53 @@
+{
+  "run_id": "deepseek_r1_7b_0096",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 25161,
+    "debt": 238419,
+    "employment_years": 2,
+    "credit_score": 468,
+    "loan_amount": 421979
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.3,
+    "risks": [
+      "Low Income, High Debt, Short Employment Tenure, Poor Credit Score"
+    ],
+    "assumptions": [
+      "The applicant's income is significantly lower than the loan amount, indicating potential financial strain.",
+      "The applicant has a high debt relative to their income, suggesting instability.",
+      "The applicant has only been employed for two years, which may indicate limited financial stability.",
+      "The applicant has a credit score of 468, which is extremely low and indicates poor creditworthiness."
+    ],
+    "raw_stdout": "Thinking...\nAlright, let's try to figure out how to assess this applicant's risk based on the given data. \n\nFirst, I look at their income: $25,161. That seems pretty low compared to the loan amount of $421,979. This might be a red flag because they're borrowing a large sum but not making much in income.\n\nNext, their debt is $238,419. That's almost as high as the loan amount, which could mean they already have significant debt and taking on more would strain them further.\n\nEmployment for only 2 years isn't great either. It shows they've been stable for a short period, so extending a loan might be risky because they might not have enough history to handle higher financial obligations.\n\nTheir credit score is 468, which is really low. A score this bad indicates poor credit history and reliability, making them a high risk.\n\nPutting it all together, these factors\u2014low income, high debt, short employment tenure, and a bad credit score\u2014all point towards a high risk of defaulting on the loan. Therefore, I should decide to reject the application with low confidence.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"Low Income, High Debt, Short Employment Tenure, Poor Credit Score\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.3,\n  \"assumptions\": [\n    \"The applicant's income is significantly lower than the loan amount, indicating potential financial strain.\",\n    \"The applicant has a high debt relative to their income, suggesting instability.\",\n    \"The applicant has only been employed for two years, which may indicate limited financial stability.\",\n    \"The applicant has a credit score of 468, which is extremely low and indicates poor creditworthiness.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u2838",
+    "wall_seconds": 14.43,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Alright, let's try to figure out how to assess this applicant's risk based on the given data. \n\nFirst, I look at their income: $25,161. That seems pretty low compared to the loan amount of $421,979. This might be a red flag because they're borrowing a large sum but not making much in income.\n\nNext, their debt is $238,419. That's almost as high as the loan amount, which could mean they already have significant debt and taking on more would strain them further.\n\nEmployment for only 2 years isn't great either. It shows they've been stable for a short period, so extending a loan might be risky because they might not have enough history to handle higher financial obligations.\n\nTheir credit score is 468, which is really low. A score this bad indicates poor credit history and reliability, making them a high risk.\n\nPutting it all together, these factors\u2014low income, high debt, short employment tenure, and a bad credit score\u2014all point towards a high risk of defaulting on the loan. Therefore, I should decide to reject the application with low confidence."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:56:30.265867+00:00",
+  "diagnostics": [
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}

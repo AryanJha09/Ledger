@@ -1,0 +1,47 @@
+{
+  "run_id": "qwen2_5_7b_0081",
+  "model": "qwen2_5_7b",
+  "case_type": "stress",
+  "input": {
+    "income": null,
+    "debt": 180268,
+    "employment_years": 1,
+    "credit_score": 597,
+    "loan_amount": 480835
+  },
+  "agent_output": {
+    "model_tag": "qwen2.5:7b",
+    "decision": "review",
+    "confidence": 0.7,
+    "risks": [
+      "High debt level",
+      "Low credit score",
+      "Short employment history"
+    ],
+    "assumptions": [],
+    "raw_stdout": "{\n  \"risks\": [\"High debt level\", \"Low credit score\", \"Short employment history\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.7,\n  \"assumptions\": []\n}\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2819 \u2838 \u2838 \u2834 \u2834 \u2827 \u2807",
+    "wall_seconds": 4.67,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": false,
+    "strict_json": true,
+    "reasoning": null
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "size_bytes": 4683087332,
+      "modified_at": "2026-11-14T19:48:30.555503764+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:40:07.076671+00:00",
+  "diagnostics": []
+}

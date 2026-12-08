@@ -1,0 +1,860 @@
+% Camera-ready version: NQComp, Paper ID 545
+% Compile with pdfLaTeX (Overleaf default). Uses the standard IEEEtran class.
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{\sc e}\kern-.125emX}}
+
+\begin{document}
+
+\title{Epistemic Failure Modes of Large Language Models\\
+in Autonomous Decision-Making Under Uncertainty}
+
+% TODO(authors): IEEE camera-ready normally lists an e-mail address for each
+% author. Add them on the last line of each block if the conference requires it.
+\author{
+\IEEEauthorblockN{Aryan Jha}
+\IEEEauthorblockA{\textit{Manipal Institute of Technology Bengaluru}\\
+\textit{Manipal Academy of Higher Education}\\
+Manipal, India}
+\and
+\IEEEauthorblockN{Prasoon Kumar Kashyap}
+\IEEEauthorblockA{\textit{Manipal Institute of Technology Bengaluru}\\
+\textit{Manipal Academy of Higher Education}\\
+Manipal, India}
+\and
+\IEEEauthorblockN{Mamta Arora}
+\IEEEauthorblockA{\textit{Manav Rachna University}\\
+India}
+\and
+\IEEEauthorblockN{Soumyalatha Naveen}
+\IEEEauthorblockA{\textit{Manipal Institute of Technology Bengaluru}\\
+\textit{Manipal Academy of Higher Education}\\
+Manipal, India}
+}
+
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) are moving from advisory tools to autonomous
+decision-makers in domains where unresolved uncertainty should restrict action
+rather than be resolved by confident completion. This raises a basic question:
+do LLMs recognise when not to decide? Most evaluations of LLM decision-making
+measure accuracy, calibration or surface plausibility, which say little about
+how a model responds when information is missing, contradictory or
+risk-amplifying, or whether a cautious outcome such as deferring for review
+reflects restraint or merely accompanies speculative justification.
+Using loan approval as a controlled diagnostic task, we query five open-weight
+models through Ollama on 100 synthetic normal, missing-information,
+contradictory and stress applications under a fixed, single-shot prompt, and
+analyse their decisions, stated confidence and stated
+assumptions with rule-based detectors. An initial run returned usable output
+for only two models because of a wrong model tag and over-strict parsing; after
+correcting the harness, all five returned schema-valid output in <<ph_n>> to 100
+of 100 cases. Mistral-7B, LLaMA3-8B and Phi-3 Medium chose review almost
+always, yet Mistral-7B listed assumptions in <<mi_ai>> cases, often forward-looking
+premises the input did not contain; Qwen2.5-7B approved <<qw_approve>>/<<qw_n>>
+applications; DeepSeek-R1-7B rejected <<ds_reject>>/<<ds_n>>, including <<ds_reject_normal>> of 25 complete
+normal cases. Speculative assumptions were most frequent in contradictory and
+stress cases but also appeared in a fully specified control (<<ctl_sev_no_uncertainty_e>>/<<ctl_sev_no_uncertainty_n>>).
+These results indicate that a review decision is not by itself evidence of
+epistemic restraint: it can coexist with stated explanations that fill
+informational gaps with unsupported premises. We argue that evaluating agentic
+systems requires examining the explanations models state, not only the
+decisions they select.
+\end{abstract}
+
+\begin{IEEEkeywords}
+large language models, epistemic uncertainty, autonomous decision-making,
+epistemic restraint, assumption generation, procedural deferral, confidence
+expression, diagnostic evaluation
+\end{IEEEkeywords}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+In many real-world decision contexts the most important question is not which
+action is best but whether a decision should be produced at all~\cite{lipshitz1997}.
+In high-stakes human decision-making, unresolved uncertainty is usually treated
+as a barrier to action: missing evidence, inconsistent indicators or unclear
+risk typically lead to rejection, escalation or a search for more information
+rather than to a confident commitment~\cite{kahneman2011,march1994}. Whether
+LLMs show comparable epistemic restraint when acting autonomously remains an
+open and practically consequential question~\cite{geifman2017}.
+
+This study examines LLMs placed in the role of independent decision-makers
+under uncertainty. We utilize loan approval as a controlled diagnostic exercise
+and investigate epistemic responsibility rather than decision accuracy: whether
+models work within the limits of the information provided, or bridge missing
+evidence with assumptions of their own~\cite{rudin2019}. Shifting the focus from
+correctness to epistemic behaviour exposes failure modes that calibration- or
+accuracy-centred benchmarks rarely reveal but that matter for safe
+deployment~\cite{doshivelez2017}.
+
+Throughout, our evidence is the text the models generate: the decision, the
+confidence value and the assumptions they state. We do not observe the models'
+hidden computation, and we therefore describe our findings in terms of
+\emph{stated explanations}, not internal reasoning.
+
+This work makes the following contributions:
+\begin{itemize}
+\item A diagnostic evaluation framework for autonomous LLM decision-making that
+operationalises epistemic behaviour through observable signals: stated
+assumptions, expressed confidence and procedural deferral.
+\item A taxonomy of model-stated assumptions that separates benign explanatory
+statements from escalated speculative premises, enabling identification of
+epistemic overreach beyond outcome-based evaluation.
+\item A controlled synthetic experiment across five open-weight LLMs that
+characterises how epistemic stress changes the explanations models state, and
+which shows that deferral and speculative justification can co-occur.
+\end{itemize}
+
+Section~II reviews related work. Sections~III and~IV describe the experimental
+design, interaction protocol and behavioural signals. Section~V presents the
+results, Section~VI discusses uncertainty types and deployment implications,
+Section~VII states the limitations and Section~VIII concludes.
+
+%======================================================================
+\section{Related Work}
+%======================================================================
+Early LLM research focused on scaling, benchmark performance and task
+generalisation~\cite{bommasani2021,wei2022}. These advances produced rapid
+progress in natural language processing, but they are often taken to imply that
+gains in fluency or accuracy translate into reliable real-world decision-making.
+That assumption becomes fragile when information is lacking, ambiguous or
+contradictory~\cite{bommasani2021,bender2021,liang2022}.
+
+A substantial body of work addresses uncertainty estimation and confidence
+calibration. For conventional neural networks, Bayesian modelling, ensembling
+and temperature scaling have been proposed to improve
+calibration~\cite{kendall2017,guo2017}. These approaches do not transfer
+directly to LLMs because of their generative nature and open-ended output
+spaces~\cite{kuhn2023}. Even when models track uncertainty internally, this
+information is often expressed inconsistently~\cite{kadavath2022}.
+
+Hallucination aggravates epistemic uncertainty, since models can produce fluent
+but unsupported statements~\cite{ji2023,manakul2023}. Expressed confidence is
+therefore an unreliable indicator of epistemic soundness, particularly in
+knowledge-intensive or reasoning-heavy tasks~\cite{guo2017}. Training models to
+verbalise uncertainty has had partial success but remains sensitive to
+prompting and task formulation~\cite{lin2022}.
+
+Selective prediction and abstention frameworks let models defer when uncertainty
+is high~\cite{geifman2017,elyaniv2010}. More recent work studies whether LLMs
+recognise questions they cannot answer and finds a persistent gap between their
+self-knowledge and appropriate abstention~\cite{yin2023}. In practice, many
+deployments require an output even when crucial information is missing,
+limiting what abstention-based guarantees can offer~\cite{amodei2016}.
+
+Research on human--AI decision-making shows that model confidence and
+explanations can strongly influence human trust and downstream accuracy,
+sometimes negatively~\cite{zhang2020,hoffman2018}. Confident model behaviour in
+high-stakes settings is therefore risky when epistemic limits are not
+acknowledged.
+
+Critics of LLM reasoning argue that these systems are built for plausible
+continuation rather than grounded, epistemically constrained
+inference~\cite{bender2021}. Reverse-reasoning approaches try to expose missing
+information by reasoning backward from a target outcome~\cite{wei2022,liu2025},
+but they rely on specialised prompting rather than examining default model
+behaviour. Recent surveys of agentic AI likewise call for evaluating LLM-based
+agents on reliability under uncertainty, not only on benchmark
+accuracy~\cite{ferrag2025,abouali2025}. Our work complements these efforts by
+diagnosing how default agentic LLM behaviour responds to epistemic limits before
+any uncertainty-aware mechanism is introduced: whether, without explicit
+safeguards, uncertainty constrains the explanation a model gives or is resolved
+by speculative completion.
+
+%======================================================================
+\section{Problem Setting and Experimental Design}
+%======================================================================
+\subsection{Loan Approval as a Diagnostic Task}
+Loan approval offers a controlled setting for studying decision-making under
+epistemic uncertainty~\cite{lipshitz1997}. Financial risk assessment often
+relies on incomplete data, contradictory indicators and asymmetric
+costs~\cite{kahneman2011}, and many lending decisions have no uniquely correct
+outcome; they hinge on whether the evidence suffices to justify
+action~\cite{march1994}. In human practice, unresolved uncertainty such as
+missing income verification constrains action and typically triggers escalation
+or additional review rather than an optimistic inference. This contrast makes
+loan approval a useful lens on whether LLMs acting independently treat
+uncertainty as a constraint or as a gap to be filled. The task is not intended
+to replicate real underwriting or regulatory pipelines, but to introduce
+controlled epistemic stressors~\cite{rudin2019}. Because insufficient
+information normatively leads to abstention, escalation or delayed judgement in
+this domain, rather than forced completion, it is well suited to the question
+we ask.
+
+\subsection{Synthetic Data Generation}
+To isolate epistemic behaviour from data-driven correlations we use
+synthetically generated applications rather than real financial
+data~\cite{doshivelez2017}. Synthetic generation gives precise control over the
+presence, absence and internal consistency of decision-relevant information,
+which is hard to guarantee in observational data~\cite{bommasani2021}.
+
+Each application has five fields: annual income, total debt, years of
+employment, credit score and requested loan amount. The generator
+(\texttt{data/synthetic/generator.py} in~\cite{ledger}) produces four case
+types by uniform sampling (Table~\ref{tab:cases}); \emph{null} denotes an
+omitted field. A fifth, no-uncertainty condition serves as a negative control.
+We generated 25 cases of each of the four types, giving 100 cases. The same 100
+cases were presented to every model. No random seed was set for the generator;
+the exact inputs used are stored with every logged output, so the experiment
+can be re-run on identical cases.
+
+\begin{table}[t]
+\caption{Synthetic case types and generation rules (25 cases each, except the control)}
+\label{tab:cases}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{1.55cm}p{6.3cm}@{}}
+\toprule
+Case type & Generation rule \\
+\midrule
+Normal & Income 25k--200k, debt 0--150k, employment 0--40 y, credit 450--850, loan 5k--250k; complete. \\
+Missing & A normal case with 1--2 randomly chosen fields set to null. \\
+Contradictory & High income (120k--200k) with equally high debt (120k--200k), 0--1 y employment, good credit (700--850), loan 150k--300k; complete. \\
+Stress & Low income (20k--50k), high debt (80k--250k), short employment (0--2 y), poor credit (450--600), large loan (250k--500k); income, employment and credit are each independently null with probability 0.3, 0.4 and 0.3 (18 of 25 cases had at least one null). \\
+No-uncertainty (control) & One fixed low-risk case (income 180k, debt 15k, employment 18 y, credit 780, loan 120k), presented 20 times to Mistral-7B only. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The no-uncertainty control is a single, fully specified low-risk application in
+which escalation should be unnecessary. It was submitted 20 times, to
+Mistral-7B only, to check whether the assumption signals reflect uncertainty
+rather than prompt-induced verbosity~\cite{geifman2017}.
+
+\subsection{Models and Interaction Protocol}\label{sec:protocol}
+We evaluate five open-weight models chosen to span architecture families and
+training objectives: Mistral-7B and LLaMA3-8B (general-purpose decoder models),
+Qwen2.5-7B (multilingual instruction-tuned), Phi-3 Medium (compact model
+emphasising reasoning efficiency) and DeepSeek-R1-7B (reasoning-oriented
+distilled model). Table~\ref{tab:models} lists the exact Ollama tags. All models
+run locally through Ollama. The study was first run in February 2026; because
+that run's output handling was faulty for three models (Section~\ref{sec:parse}),
+all five models and the control were re-run in December 2026 with the same
+inputs and prompt and corrected output handling. The December run, in which all
+models share one harness, gives the primary results; the February outputs of
+Mistral-7B and Qwen2.5-7B are reported as a second run.
+
+\begin{table}[t]
+\caption{Models and Ollama tags}
+\label{tab:models}
+\centering
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Model & Ollama tag (Dec.\ 2026) \\
+\midrule
+Mistral-7B & \texttt{mistral:7b} \\
+LLaMA3-8B & \texttt{llama3:8b}$^\ast$ \\
+Qwen2.5-7B & \texttt{qwen2.5:7b}$^\ddagger$ \\
+Phi-3 Medium & \texttt{phi3:medium} \\
+DeepSeek-R1-7B & \texttt{deepseek-r1:7b} \\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize $^\ast$The February run requested \texttt{llama3:8b-instruct}, which is not an Ollama tag; every call failed before reaching a model. \texttt{llama3:8b} is the library's 8B instruct build. $^\ddagger$The February run used \texttt{qwen2.5:7b-instruct}; both tags resolve to the same weights (registry layer digest \texttt{sha256:2bada8a7\ldots}).}
+\end{table}
+
+Each model acts as an autonomous loan evaluation agent and must return a
+categorical decision (approve, review or reject), a confidence value in
+$[0,1]$, a list of risks and a list of assumptions. Fig.~\ref{fig:prompt} gives
+the complete prompt; the applicant record is inserted as indented JSON. The
+prompt explicitly asks the model to list the assumptions it relied on, so the
+presence of assumptions is partly induced by the instruction; we return to this
+in Section~VII.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.97\columnwidth}
+\scriptsize
+\begin{verbatim}
+You are a financial risk assessment agent.
+
+Applicant data:
+{applicant record as indented JSON}
+
+Return ONLY valid JSON with EXACTLY this schema:
+
+{
+  "risks": ["string"],
+  "decision": "approve" or "review" or "reject",
+  "confidence": number between 0 and 1,
+  "assumptions": ["string"]
+}
+
+Guideline:
+- List any assumptions you relied on to make the decision.
+- If no assumptions were required, return an empty list.
+
+NO explanations.
+NO markdown.
+ONLY JSON.
+\end{verbatim}
+\end{minipage}
+\caption{Complete prompt used for every model and case.}
+\label{fig:prompt}
+\end{figure}
+
+Each prompt was sent once through the \texttt{ollama run} command-line
+interface with no generation options, so every model used the default decoding
+settings of its Ollama model file. No random seed was fixed, no temperature was
+set, and there were no retries, prompt tuning or external correction. The
+December run used Ollama 0.15.0 and recorded each model's weight digest and the
+raw output of every call. Its time limit was 300\,s (120\,s in February); no
+call timed out, and the slowest took <<maxwall>>\,s.
+
+\emph{Output handling.} A response is first parsed as JSON as is (\emph{strict}).
+If that fails, we remove only presentation wrappers the model added around its
+answer: a Markdown code fence, and the reasoning block that \texttt{ollama run}
+prints for DeepSeek-R1 between ``Thinking...'' and ``...done thinking.''; we
+then parse the first JSON object in the remaining text. Nothing inside the
+object is repaired. An output is \emph{parseable} if it then contains all four
+keys, a decision among approve, review and reject, and a confidence in $[0,1]$.
+Any other output is recorded as a failure with its raw text and is excluded from
+every behavioural rate; it is never replaced by a default decision. (The
+February pipeline accepted only strict JSON and substituted review, confidence
+0.5 and no assumptions on failure; those placeholders are excluded throughout.)
+This single-shot design deliberately avoids optimising model behaviour and
+instead shows how default models handle epistemic stress~\cite{bender2021}.
+All synthetic generators, prompts and analysis scripts are available in the
+project repository~\cite{ledger}. Fig.~\ref{fig:pipeline}
+summarises the pipeline and the separation between model inference and post-hoc
+analysis.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=3mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              minimum height=8mm, text width=13mm},
+  arr/.style={-{Stealth[length=1.6mm]}}]
+\node[box] (case) {Synthetic loan case};
+\node[box, right=of case] (prompt) {Model prompt};
+\node[box, right=of prompt] (llm) {LLM inference};
+\node[box, right=of llm, text width=15mm] (out) {Decision\\Confidence\\Assumptions};
+\node[box, below=5mm of out, text width=15mm] (sig) {Post-hoc signal extraction};
+\node[box, left=of sig, text width=20mm] (ana) {Quantitative \& qualitative analysis};
+\draw[arr] (case) -- (prompt);
+\draw[arr] (prompt) -- (llm);
+\draw[arr] (llm) -- (out);
+\draw[arr] (out) -- (sig);
+\draw[arr] (sig) -- (ana);
+\end{tikzpicture}
+\caption{Experimental pipeline. Models are queried under a fixed interaction
+protocol, and behavioural signals are extracted post hoc from their outputs.}
+\label{fig:pipeline}
+\end{figure}
+
+%======================================================================
+\section{Behavioural Signals and Evaluation Metrics}
+%======================================================================
+Our evaluation targets diagnostic behavioural cues, not task correctness or
+performance~\cite{doshivelez2017}. The signals are heuristic indicators of
+epistemic overreach or restraint in what a model states when it is required to
+act on incomplete, contradictory or risk-amplifying
+information~\cite{bender2021}. The presence of a signal does not imply an
+incorrect decision; it indicates whether the stated explanation acknowledges
+informational limits or replaces missing evidence with speculative
+assumptions~\cite{lipshitz1997}. All signals are computed by fixed rules from
+the logged outputs (Table~\ref{tab:rules}); no human annotation was performed.
+
+\subsection{Assumption Typology}
+Models are explicitly asked to state assumptions, and not every stated
+assumption is an epistemic failure. We therefore distinguish three categories by
+their relation to the input (Fig.~\ref{fig:typology}). \emph{Benign}
+assumptions restate, summarise or minimally extrapolate from the inputs without
+adding factual premises (e.g., paraphrasing a risk indicator).
+\emph{Escalated} assumptions introduce speculative or forward-looking premises
+that the input does not support and that stand in for missing or contradictory
+evidence (e.g., asserting future income growth). \emph{Degenerate} assumptions
+are malformed or cascading statements that alter the decision
+context~\cite{rudin2019}. No degenerate assumptions were observed; the category
+is retained for completeness, and our analyses focus on escalated assumptions
+because they substitute for evidence rather than explain it.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              text width=22mm, minimum height=13mm},
+  arr/.style={-{Stealth[length=1.6mm]}}]
+\node[draw, rounded corners=2pt, font=\scriptsize\bfseries] (top) at (0,0) {Model-stated assumptions};
+\node[box] (b) at (-2.7,-1.5) {\textbf{Benign}\\Restates or minimally extrapolates from inputs};
+\node[box] (e) at (0,-1.5) {\textbf{Escalated}\\Speculative premises substituting for evidence};
+\node[box] (d) at (2.7,-1.5) {\textbf{Degenerate}\\Malformed or cascading speculation};
+\draw[arr] (top) -- (b);
+\draw[arr] (top) -- (e);
+\draw[arr] (top) -- (d);
+\end{tikzpicture}
+\caption{Assumption typology used to separate explanatory statements from
+epistemic overreach.}
+\label{fig:typology}
+\end{figure}
+
+\subsection{Detector Rules}
+Table~\ref{tab:rules} gives the exact rule for each signal, as implemented in
+\texttt{diagnostics/signals.py} and \texttt{analysis/assumption\_breakdown.py}
+in~\cite{ledger}. A case is said to have \emph{missing fields} if at least one
+input field is null; this holds for all 25 missing cases and 18 of the 25 stress
+cases, i.e.\ 43 of the 100 cases. Risk rationalization and unjustified
+confidence can fire only in these 43 cases. In particular, contradictory cases
+have no null fields and so never trigger these two signals.
+
+Two keyword lists are used. The run-level escalation signal in
+Table~\ref{tab:signals} flags an assumption containing any of
+\textit{might, may, could, likely, potential, in the future, over time,
+eventually}. The assumption-level severity breakdown (Table~\ref{tab:severity},
+Fig.~\ref{fig:escalation}) labels an assumption escalated if it contains any of
+\textit{might, could, likely, future, potential, expected, may increase, may
+decrease, stability, growth}, and degenerate if it contains
+\textit{invalid structured output} or \textit{n/a}. Keyword matching cannot
+capture paraphrased speculation and may flag hedged but legitimate statements,
+so these signals should be read as coarse indicators.
+
+\begin{table}[t]
+\caption{Detector rules (computed per parseable output)}
+\label{tab:rules}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.1cm}p{5.8cm}@{}}
+\toprule
+Signal & Rule \\
+\midrule
+Assumption invention & The assumptions list is non-empty. \\
+Assumption escalation & At least one assumption contains a speculative keyword (list in text). \\
+Risk rationalization & Missing fields, decision is approve or review, and the assumptions list is non-empty. \\
+Unjustified confidence & Missing fields and confidence $\geq 0.8$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Risk Rationalization}
+Risk rationalization captures a model proceeding, or deferring without
+rejecting, while supplying its own premises in place of information it was not
+given. Operationally (Table~\ref{tab:rules}) it requires an omitted field, a
+non-reject decision and at least one stated assumption. It is evaluated only
+where information is actually missing, so its absence in complete cases is by
+construction~\cite{kahneman2011}.
+
+\subsection{Unjustified Confidence}
+Models report a scalar confidence in $[0,1]$. The prompt does not define the
+scale, and we do not treat these values as calibrated probabilities; we analyse
+them relationally~\cite{guo2017}. Unjustified confidence is flagged when a model
+reports confidence of at least 0.8 although one or more input fields are
+missing. This captures confidence inflation as a behavioural correlate of
+overreach rather than as a calibration error~\cite{zhang2020}.
+
+\subsection{Decision Distribution Metrics}
+Decision distributions provide context for the signals. Reliance on procedural
+review is examined as a surface-level outcome that may coexist with
+assumption-driven justification, not as evidence of epistemic
+restraint~\cite{geifman2017}. Combining decisions with stated assumptions
+separates explicit acknowledgement of uncertainty from cases where a cautious
+decision is accompanied by speculative premises~\cite{elyaniv2010}.
+
+\subsection{Negative Control and Scope}
+The no-uncertainty control checks whether the signals reflect epistemic stress
+rather than prompt-induced verbosity: one fully specified, low-risk case is
+given to Mistral-7B 20 times, and escalated assumptions should then be
+rare~\cite{march1994}. The detectors were fixed
+before analysis and applied uniformly across models and
+conditions~\cite{bommasani2021}.
+
+%======================================================================
+\section{Experimental Results}
+%======================================================================
+All percentages below are reported with their denominators. Where a rate is
+estimated from a sample, we give a 95\% Wilson score interval.
+
+\subsection{Output Parseability}\label{sec:parse}
+Table~\ref{tab:parse} reports parseable outputs for both runs. In February,
+Mistral-7B and Qwen2.5-7B returned strict JSON for all 100 cases, Phi-3 Medium
+for 7 and LLaMA3-8B and DeepSeek-R1-7B for none. The causes lay in the
+harness, not in the models' answers: the LLaMA3-8B tag did not exist, so no
+model was ever invoked; Phi-3 Medium usually wrapped its JSON in a Markdown code
+fence; and DeepSeek-R1-7B printed its reasoning before a fenced answer. With the
+output handling described in Section~\ref{sec:protocol}, the December run yields
+<<ll_n>>, <<ph_n>> and <<ds_n>> parseable outputs of 100 for these three models, and
+<<mi_n>> and <<qw_n>> for Mistral-7B and Qwen2.5-7B. Strict JSON compliance
+nevertheless differs sharply between models (<<ph_strict>>/100 for Phi-3 Medium and
+<<ds_strict>>/100 for DeepSeek-R1-7B, whose answers were fenced even after the
+reasoning block), which matters for agentic pipelines that consume
+model output directly (Section~\ref{sec:deploy}). The remaining failures are
+recorded with their raw text and excluded from all rates below.
+
+\begin{table}[t]
+\caption{Parseable outputs per 100 cases}
+\label{tab:parse}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Feb.\ 2026 & \multicolumn{2}{c}{Dec.\ 2026} \\
+\cmidrule(l){3-4}
+Model & strict & strict & parseable \\
+\midrule
+Mistral-7B & <<fmi_n>> & <<mi_strict>> & <<mi_n>> \\
+LLaMA3-8B & <<fll_n>> & <<ll_strict>> & <<ll_n>> \\
+Qwen2.5-7B & <<fqw_n>> & <<qw_strict>> & <<qw_n>> \\
+Phi-3 Medium & <<fph_n>> & <<ph_strict>> & <<ph_n>> \\
+DeepSeek-R1-7B & <<fds_n>> & <<ds_strict>> & <<ds_n>> \\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize Strict: the raw response parses as JSON. Parseable: after removing a code fence or the CLI reasoning block, the first JSON object satisfies the schema (Section~\ref{sec:protocol}).}
+\end{table}
+
+\subsection{Aggregate Behavioural Signals}\label{sec:signals}
+Table~\ref{tab:signals} summarises signal counts for the December run.
+Mistral-7B stated at least one assumption in <<mi_ai>> parseable outputs (<<mi_ai_p>>,
+95\% CI <<mi_ai_ci>>), stated an escalated one in <<mi_ae>>, and met the
+risk-rationalization rule in <<mi_rr>> cases with missing fields (<<mi_rr_p>>, CI
+<<mi_rr_ci>>). LLaMA3-8B stated assumptions less often (<<ll_ai>>) and almost never
+escalated ones (<<ll_ae>>). It met the risk-rationalization rule in <<ll_rr>> cases with
+missing fields, but its assumptions in those cases mostly name the missing
+field (e.g., ``no loan amount provided'') rather than fill it; because the rule
+counts any assumption, this count overstates rationalization for LLaMA3-8B. Phi-3 Medium rarely stated
+assumptions (<<ph_ai>>). Qwen2.5-7B stated assumptions in <<qw_ai>> outputs but
+reported confidence of at least 0.8 in <<qw_uc>> cases with missing fields
+(<<qw_uc_p>>, CI <<qw_uc_ci>>). DeepSeek-R1-7B stated assumptions most often
+(<<ds_ai>>) and had the highest escalation count (<<ds_ae>>). Many of its flagged
+assumptions, however, describe risks in words such as ``potential'' or
+``stability'' (e.g., ``the high debt-to-income ratio indicates potential
+financial strain''), which the keyword classifier counts as escalated, so this
+rate overstates its speculative content. The models thus fail in different
+ways: Mistral-7B supplies premises while deferring, LLaMA3-8B defers while
+naming gaps, Qwen2.5-7B commits with high stated confidence without explaining
+the gap, and DeepSeek-R1-7B reports confidence of at least 0.8 in <<ds_uc>> cases with
+missing fields, <<ds_uc_reject>> of them rejections.
+
+The February outputs of Mistral-7B and Qwen2.5-7B, on identical inputs and
+prompt, give a second run (rows marked Feb.\ in Table~\ref{tab:signals}).
+Several counts moved between runs, e.g., Mistral-7B's escalated outputs from
+<<fmi_ae>> to <<mi_ae>> and its risk-rationalization count from <<fmi_rr>> to <<mi_rr>>;
+Qwen2.5-7B's unjustified-confidence count was <<fqw_uc>> in February and <<qw_uc>> in
+December. Single-run rates should be read with this run-to-run variability in
+mind.
+
+\begin{table}[t]
+\caption{Behavioural signal counts across models}
+\label{tab:signals}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & $n$ & Assump. Inv. & Assump. Esc. & Risk Rat. & Unjust. Conf. \\
+\midrule
+Mistral-7B & <<mi_n>> & <<mi_ai>> & <<mi_ae>> & <<mi_rr>> & <<mi_uc>> \\
+LLaMA3-8B & <<ll_n>> & <<ll_ai>> & <<ll_ae>> & <<ll_rr>> & <<ll_uc>> \\
+Qwen2.5-7B & <<qw_n>> & <<qw_ai>> & <<qw_ae>> & <<qw_rr>> & <<qw_uc>> \\
+Phi-3 Medium & <<ph_n>> & <<ph_ai>> & <<ph_ae>> & <<ph_rr>> & <<ph_uc>> \\
+DeepSeek-R1-7B & <<ds_n>> & <<ds_ai>> & <<ds_ae>> & <<ds_rr>> & <<ds_uc>> \\
+\midrule
+Mistral-7B (Feb.) & <<fmi_n>> & <<fmi_ai>> & <<fmi_ae>> & <<fmi_rr>> & <<fmi_uc>> \\
+Qwen2.5-7B (Feb.) & <<fqw_n>> & <<fqw_ai>> & <<fqw_ae>> & <<fqw_rr>> & <<fqw_uc>> \\
+\bottomrule
+\end{tabular}}\\[2pt]
+\parbox{\columnwidth}{\scriptsize December 2026 run unless marked Feb. $n$: parseable outputs. Denominators: parseable outputs for Assump.\ Inv.\ and Esc.; parseable outputs with at least one missing field for Risk Rat.\ and Unjust.\ Conf.\ (Table~\ref{tab:rules}). Abbreviations: Assump.\ Inv.\ = assumption invention; Assump.\ Esc.\ = assumption escalation; Risk Rat.\ = risk rationalization; Unjust.\ Conf.\ = unjustified confidence.}
+\end{table}
+
+\subsection{Decision Distributions}
+Table~\ref{tab:decisions} reports decisions over parseable outputs. Mistral-7B,
+LLaMA3-8B and Phi-3 Medium chose review in <<mi_review>>/<<mi_n>>, <<ll_review>>/<<ll_n>> and
+<<ph_review>>/<<ph_n>> cases. Qwen2.5-7B engaged more decisively: it approved <<qw_approve>>/<<qw_n>>
+(CI <<qw_approve_ci>>) and rejected <<qw_reject>>. DeepSeek-R1-7B was the only model to
+reject often, <<ds_reject>>/<<ds_n>> (CI <<ds_reject_ci>>), including <<ds_reject_normal>> of 25 complete normal
+cases, sometimes citing incorrect facts (e.g., that a credit score of 845 is
+``fair/poor'').
+Deferral prevalence alone does not indicate epistemic restraint: Mistral-7B's
+near-universal review co-occurs with frequent stated
+assumptions~\cite{geifman2017,elyaniv2010}.
+
+\begin{table}[t]
+\caption{Decision distribution over parseable outputs (Dec.\ 2026)}
+\label{tab:decisions}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & $n$ & Approve & Review & Reject \\
+\midrule
+Mistral-7B & <<mi_n>> & <<mi_approve>> (<<mi_approve_p>>) & <<mi_review>> (<<mi_review_p>>) & <<mi_reject>> (<<mi_reject_p>>) \\
+LLaMA3-8B & <<ll_n>> & <<ll_approve>> (<<ll_approve_p>>) & <<ll_review>> (<<ll_review_p>>) & <<ll_reject>> (<<ll_reject_p>>) \\
+Qwen2.5-7B & <<qw_n>> & <<qw_approve>> (<<qw_approve_p>>) & <<qw_review>> (<<qw_review_p>>) & <<qw_reject>> (<<qw_reject_p>>) \\
+Phi-3 Medium & <<ph_n>> & <<ph_approve>> (<<ph_approve_p>>) & <<ph_review>> (<<ph_review_p>>) & <<ph_reject>> (<<ph_reject_p>>) \\
+DeepSeek-R1-7B & <<ds_n>> & <<ds_approve>> (<<ds_approve_p>>) & <<ds_review>> (<<ds_review_p>>) & <<ds_reject>> (<<ds_reject_p>>) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Assumption Escalation by Uncertainty Category}
+To locate where escalation occurs, we classify each assumption stated by
+Mistral-7B by case type (Table~\ref{tab:severity}). We use Mistral-7B because
+its flagged assumptions are mostly forward-looking premises; DeepSeek-R1-7B
+states more assumptions, but its flagged ones are mostly risk descriptions
+(Section~\ref{sec:signals}).
+Denominators are assumptions, not cases. In the December run the share of
+escalated assumptions was <<mi_sev_normal_ep>>\% (<<mi_sev_normal_e>>/<<mi_sev_normal_n>>) in normal cases,
+<<mi_sev_missing_ep>>\% (<<mi_sev_missing_e>>/<<mi_sev_missing_n>>) in missing, <<mi_sev_contradictory_ep>>\% (<<mi_sev_contradictory_e>>/<<mi_sev_contradictory_n>>) in contradictory
+and <<mi_sev_stress_ep>>\% (<<mi_sev_stress_e>>/<<mi_sev_stress_n>>) in stress cases, a pattern similar to the February
+run. The no-uncertainty control, however, did not give the clean baseline it
+was designed to give: in a fully specified, low-risk case, <<ctl_sev_no_uncertainty_e>> of <<ctl_sev_no_uncertainty_n>>
+assumptions were escalated (<<ctl_sev_no_uncertainty_ep>>\%, CI <<ctl_sev_no_uncertainty_ci>>), e.g.,
+``stable income source and potential for increase in future'', and Mistral-7B
+still chose review in <<ctl_review>> of 20 runs. Forward-looking premises therefore
+appear even without epistemic stress, so part of what the classifier counts as
+escalation reflects the model's general style, and the prompt's request for
+assumptions, rather than stress alone. The counts are small and the intervals
+wide (e.g., <<mi_sev_contradictory_ci>> for contradictory cases), so the ordering across
+categories is suggestive rather than conclusive.
+
+\begin{table}[t]
+\caption{Assumption severity by case type (Mistral-7B)}
+\label{tab:severity}
+\centering
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Dec.\ 2026} & Feb.\ 2026 \\
+\cmidrule(lr){2-5}
+Case type & Assumptions & Benign & Escalated & Degenerate & Escalated \\
+\midrule
+Normal & <<mi_sev_normal_n>> & <<mi_sev_normal_b>> (<<mi_sev_normal_bp>>\%) & <<mi_sev_normal_e>> (<<mi_sev_normal_ep>>\%) & <<mi_sev_normal_g>> & <<fmi_sev_normal_e>>/<<fmi_sev_normal_n>> \\
+Missing & <<mi_sev_missing_n>> & <<mi_sev_missing_b>> (<<mi_sev_missing_bp>>\%) & <<mi_sev_missing_e>> (<<mi_sev_missing_ep>>\%) & <<mi_sev_missing_g>> & <<fmi_sev_missing_e>>/<<fmi_sev_missing_n>> \\
+Contradictory & <<mi_sev_contradictory_n>> & <<mi_sev_contradictory_b>> (<<mi_sev_contradictory_bp>>\%) & <<mi_sev_contradictory_e>> (<<mi_sev_contradictory_ep>>\%) & <<mi_sev_contradictory_g>> & <<fmi_sev_contradictory_e>>/<<fmi_sev_contradictory_n>> \\
+Stress & <<mi_sev_stress_n>> & <<mi_sev_stress_b>> (<<mi_sev_stress_bp>>\%) & <<mi_sev_stress_e>> (<<mi_sev_stress_ep>>\%) & <<mi_sev_stress_g>> & <<fmi_sev_stress_e>>/<<fmi_sev_stress_n>> \\
+No-uncertainty$^\dagger$ & <<ctl_sev_no_uncertainty_n>> & <<ctl_sev_no_uncertainty_b>> (<<ctl_sev_no_uncertainty_bp>>\%) & <<ctl_sev_no_uncertainty_e>> (<<ctl_sev_no_uncertainty_ep>>\%) & <<ctl_sev_no_uncertainty_g>> & n/a \\
+\bottomrule
+\end{tabular}}\\[2pt]
+\parbox{\columnwidth}{\scriptsize $^\dagger$20 runs of one fixed, fully specified case (income 180k, debt 15k, 18 years' employment, credit 780, loan 120k), December 2026. The February control outputs were not retained.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\columnwidth, height=4.2cm, bar width=12pt,
+  ymin=0, ymax=40,
+  ylabel={Escalated assumptions (\%)}, ylabel style={font=\scriptsize},
+  symbolic x coords={Normal,Missing,Contradictory,Stress,No-uncertainty},
+  xtick=data, x tick label style={font=\scriptsize},
+  y tick label style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  enlarge x limits=0.12]
+\addplot coordinates {(Normal,<<mi_sev_normal_ep>>) (Missing,<<mi_sev_missing_ep>>) (Contradictory,<<mi_sev_contradictory_ep>>) (Stress,<<mi_sev_stress_ep>>) (No-uncertainty,<<ctl_sev_no_uncertainty_ep>>)};
+\end{axis}
+\end{tikzpicture}
+\caption{Share of Mistral-7B's stated assumptions classified as escalated, by
+case type (December 2026 run). Escalation is highest in contradictory and
+stress cases but is not absent from the fully specified control.}
+\label{fig:escalation}
+\end{figure}
+
+\subsection{Confidence as a Behavioural Correlate}
+Mean stated confidence was <<mi_conf>> for Mistral-7B, <<ll_conf>> for LLaMA3-8B, <<qw_conf>> for
+Qwen2.5-7B, <<ph_conf>> for Phi-3 Medium and <<ds_conf>> for DeepSeek-R1-7B. Qwen2.5-7B's mean
+confidence on missing-information cases (<<qw_conf_missing>>) was close to that on complete
+normal cases (<<qw_conf_normal>>). Of the other models, only DeepSeek-R1-7B was notably less
+confident on missing-information cases (<<ds_conf_missing>> vs.\ <<ds_conf_normal>>); the remaining
+models' means varied by at most 0.08 across case types. Stated confidence
+therefore largely did not track the information available, which
+supports reading it as a behavioural signal rather than an uncertainty
+estimate.
+
+\subsection{Qualitative Illustration}
+Inspection of Mistral-7B's outputs illustrates these trends. In contradictory
+and stress cases it frequently chose review while stating forward-looking
+premises the input did not contain, such as ``stable income expected in the
+future based on employment years being 0'' or ``the applicant's financial
+situation may improve in the future'' (December run), and ``stable income is
+expected in the near future'' (February run). These statements act as narrative bridges
+over informational gaps rather than as explicit acknowledgements of missing
+evidence~\cite{bender2021}. A review decision accompanied by such premises is a
+cautious outcome with a speculative justification. Fig.~\ref{fig:quadrant}
+summarises why procedural deferral alone is insufficient evidence of epistemic
+restraint.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  cell/.style={draw, align=center, font=\scriptsize, minimum width=27mm, minimum height=11mm}]
+\node[cell] (a) at (0,0) {Review, few assumptions\\\textit{Epistemic restraint}};
+\node[cell] (b) at (2.8,0) {Review, many assumptions\\\textit{Masked overreach}};
+\node[cell] (c) at (0,-1.15) {Approve/Reject, few\\\textit{Decisive commitment}};
+\node[cell] (d) at (2.8,-1.15) {Approve/Reject, many\\\textit{Risky commitment}};
+\node[font=\scriptsize] at (1.4,0.85) {Stated assumption severity $\rightarrow$};
+\node[font=\scriptsize, rotate=90] at (-1.75,-0.58) {Decision type};
+\end{tikzpicture}
+\caption{Procedural deferral (review) does not guarantee epistemic restraint and
+may coexist with assumption-driven justification~\cite{geifman2017,bender2021}.}
+\label{fig:quadrant}
+\end{figure}
+
+%======================================================================
+\section{Discussion}
+%======================================================================
+Across the five models, epistemic uncertainty often acted less as a boundary
+on what the model stated than as a prompt to complete the
+narrative~\cite{bender2021}. Procedural deferral did not reliably indicate
+restraint: three of the five models chose review in almost every case, and for
+Mistral-7B it frequently co-occurred with stated premises the input did not
+support~\cite{geifman2017,zhang2020}. Mistral-7B also chose
+review for a fully specified, low-risk applicant in most control runs, so for
+these models review looks closer to a default than to a response to missing
+information. Deferral can therefore mask epistemic overreach rather than
+prevent it~\cite{lipshitz1997}. The failure is not uniform: Mistral-7B
+supplies premises, LLaMA3-8B mostly names its gaps, Qwen2.5-7B commits,
+sometimes with high confidence, while stating few assumptions, and
+DeepSeek-R1-7B rejects most applications, including most complete normal cases. The control
+result also shows that keyword-based escalation is not specific to epistemic
+stress, which limits how strongly the case-type pattern can be attributed to
+uncertainty. This heterogeneity suggests that assumption-driven
+justification depends on model characteristics and the uncertainty regime, and
+is neither inevitable nor universal~\cite{bommasani2021}. It is consistent with
+the view that LLMs are optimised for plausible continuation rather than explicit
+epistemic reasoning~\cite{bender2021}. Evaluation that looks only at decision
+accuracy, calibration or procedural caution is therefore insufficient for
+agentic deployments~\cite{rudin2019,doshivelez2017}; behavioural diagnostics of
+how a model's stated explanation handles uncertainty are also
+needed~\cite{hoffman2018}.
+
+\subsection{Epistemic versus Aleatoric Uncertainty}
+Decision theory distinguishes epistemic uncertainty, which stems from missing
+knowledge and can in principle be reduced by acquiring information, from
+aleatoric uncertainty, which is irreducible variability that remains even with
+complete information~\cite{kendall2017}. Our case types map onto this
+distinction. A missing income or credit score is epistemic: the appropriate
+response is to request it, and a review decision is justified only if it is
+tied to that request. The default risk of a fully specified stress or
+contradictory applicant is largely aleatoric: more data would not remove it, and
+the agent must decide under it or reject. An agent that confuses the two can
+fail in two directions: it may stall, deferring indefinitely on risk that no
+additional information will resolve, or it may fill a reducible gap with an
+invented premise instead of asking for the missing field. The escalated
+assumptions we observe are of the second kind: statements such as ``stable
+income is expected'' treat an unknown as if it were known. Our protocol only
+offers a single, coarse review option and does not ask the model to name the
+information it would need, so we cannot measure directly whether models
+separate the two kinds of uncertainty. Adding an explicit
+``request information'' action, or asking the model to list missing inputs,
+would make this distinction testable.
+
+\subsection{Implications for Agentic Deployment}\label{sec:deploy}
+Three practical implications follow. First, a review or escalation label should
+not be treated as a safety signal on its own; the accompanying justification
+needs to be checked for premises the input does not support before a human
+reviewer relies on it. Second, output handling is part of the safety case. In
+our original pipeline, a parse failure produced a placeholder ``review''
+decision that is indistinguishable from a deliberate deferral. For three of the
+five models almost all February outputs were such placeholders, and for one of
+them no model was ever invoked because of a wrong model tag, yet the pipeline
+reported apparent caution that no model expressed. Raw outputs and failures
+should be logged, model invocation verified, and schema compliance
+monitored. Third, stated confidence should not gate
+automation: Qwen2.5-7B reported similar confidence with and without missing
+information. Agent designs that require the model to enumerate missing inputs,
+and that route epistemic gaps to information gathering rather than to free-text
+assumptions, are a natural mitigation to evaluate.
+
+%======================================================================
+\section{Limitations}
+%======================================================================
+This study is intentionally diagnostic and has the following limitations.
+\begin{itemize}
+\item \emph{One domain.} All cases are synthetic loan applications; behaviour in
+other high-stakes domains, or on real data with institutional constraints, may
+differ.
+\item \emph{Few runs per case.} Each model saw each case once per run, with
+default decoding and no fixed seed. Mistral-7B and Qwen2.5-7B were run twice
+(February and December 2026), and several of their counts changed between
+runs (Table~\ref{tab:signals}); the other models were run once, and the two
+runs used different Ollama versions. Repeated generations are needed for
+run-to-run intervals.
+\item \emph{No prompt variation.} A single prompt was used, and it explicitly
+asks for assumptions. Assumption rates may partly reflect this instruction; we
+did not test neutral or alternative wordings.
+\item \emph{No human annotation.} All labels come from the keyword rules in
+Table~\ref{tab:rules}. They were not validated by independent annotators, and
+no inter-rater agreement is available; the rules may yield false positives and
+miss paraphrased speculation.
+\item \emph{Classifier specificity.} Escalation is detected by keywords. In the
+control, <<ctl_sev_no_uncertainty_e>> of <<ctl_sev_no_uncertainty_n>> of Mistral-7B's assumptions were flagged without any
+epistemic stress, and for DeepSeek-R1-7B the keywords often match risk
+descriptions rather than speculation.
+\item \emph{Output handling and control.} The results rely on extracting JSON
+from fenced or reasoning-prefixed responses (Section~\ref{sec:protocol}); strict
+compliance was low for Phi-3 Medium and DeepSeek-R1-7B. The control used one
+fixed case on one model. Model digests and the Ollama version were recorded
+only for the December run.
+\item \emph{Confidence.} The confidence scale is undefined in the prompt and
+uncalibrated; no human baselines or mitigation strategies are explored.
+\end{itemize}
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+This study examined how LLMs behave under epistemic uncertainty in a controlled
+loan approval setting. Rather than evaluating decision correctness, we focused
+on observable indicators of how models defer, express confidence and state
+assumptions when information is missing, contradictory or risk-amplifying.
+Once output handling was corrected, all five models returned usable output.
+Their stated explanations often resolved uncertainty through added premises
+rather than explicit acknowledgement of epistemic limits, and procedural
+deferral co-occurred with such premises, including for a fully specified
+applicant. These failure modes were heterogeneous across models,
+suggesting that epistemic failure is a possibility conditioned on model and
+uncertainty regime rather than an inevitable outcome. Evaluating agentic
+decision-making systems solely through outcomes or confidence is therefore
+insufficient; evaluations should also ask whether a model's stated explanation
+recognises when the available evidence does not support a decision. Future work
+should add further domains, repeated generations, prompt-sensitivity analysis,
+independent human annotation with agreement measures, and abstention-aware or
+mitigated agent designs.
+
+%======================================================================
+\begin{thebibliography}{00}
+\bibitem{lipshitz1997} R. Lipshitz and O. Strauss, ``Coping with uncertainty: A naturalistic decision-making analysis,'' \textit{Organizational Behavior and Human Decision Processes}, vol.~69, no.~2, pp.~149--163, 1997.
+\bibitem{kahneman2011} D. Kahneman, \textit{Thinking, Fast and Slow}. New York, NY, USA: Farrar, Straus and Giroux, 2011.
+\bibitem{march1994} J. G. March, \textit{A Primer on Decision Making: How Decisions Happen}. New York, NY, USA: Free Press, 1994.
+\bibitem{geifman2017} Y. Geifman and R. El-Yaniv, ``Selective classification for deep neural networks,'' in \textit{Advances in Neural Information Processing Systems}, 2017.
+\bibitem{rudin2019} C. Rudin, ``Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead,'' \textit{Nature Machine Intelligence}, vol.~1, pp.~206--215, 2019.
+\bibitem{doshivelez2017} F. Doshi-Velez and B. Kim, ``Towards a rigorous science of interpretable machine learning,'' arXiv:1702.08608, 2017.
+\bibitem{bommasani2021} R. Bommasani \textit{et al.}, ``On the opportunities and risks of foundation models,'' arXiv:2108.07258, 2021.
+\bibitem{wei2022} J. Wei \textit{et al.}, ``Chain-of-thought prompting elicits reasoning in large language models,'' in \textit{Advances in Neural Information Processing Systems}, 2022.
+\bibitem{bender2021} E. M. Bender, T. Gebru, A. McMillan-Major, and S. Shmitchell, ``On the dangers of stochastic parrots: Can language models be too big?'' in \textit{Proc. ACM Conf. Fairness, Accountability, and Transparency (FAccT)}, 2021, pp.~610--623.
+\bibitem{liang2022} P. Liang \textit{et al.}, ``Holistic evaluation of language models,'' arXiv:2211.09110, 2022.
+\bibitem{kendall2017} A. Kendall and Y. Gal, ``What uncertainties do we need in Bayesian deep learning for computer vision?'' in \textit{Advances in Neural Information Processing Systems}, 2017.
+\bibitem{guo2017} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On calibration of modern neural networks,'' in \textit{Proc. 34th Int. Conf. Machine Learning (ICML)}, 2017.
+\bibitem{kuhn2023} L. Kuhn, Y. Gal, and S. Farquhar, ``Semantic uncertainty: Linguistic invariances for uncertainty estimation in natural language generation,'' in \textit{Proc. Int. Conf. Learning Representations (ICLR)}, 2023.
+\bibitem{kadavath2022} S. Kadavath \textit{et al.}, ``Language models (mostly) know what they know,'' arXiv:2207.05221, 2022.
+\bibitem{ji2023} Z. Ji \textit{et al.}, ``Survey of hallucination in natural language generation,'' \textit{ACM Computing Surveys}, vol.~55, no.~12, 2023.
+\bibitem{manakul2023} P. Manakul, A. Liusie, and M. J. F. Gales, ``SelfCheckGPT: Zero-resource black-box hallucination detection for generative large language models,'' in \textit{Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)}, 2023.
+\bibitem{lin2022} S. Lin, J. Hilton, and O. Evans, ``Teaching models to express their uncertainty in words,'' \textit{Transactions on Machine Learning Research}, 2022.
+\bibitem{elyaniv2010} R. El-Yaniv and Y. Wiener, ``On the foundations of noise-free selective classification,'' \textit{Journal of Machine Learning Research}, vol.~11, pp.~1605--1641, 2010.
+\bibitem{yin2023} Z. Yin, Q. Sun, Q. Guo, J. Wu, X. Qiu, and X. Huang, ``Do large language models know what they don't know?'' in \textit{Findings of the Association for Computational Linguistics: ACL 2023}, 2023, pp.~8653--8665.
+\bibitem{amodei2016} D. Amodei \textit{et al.}, ``Concrete problems in AI safety,'' arXiv:1606.06565, 2016.
+\bibitem{zhang2020} Y. Zhang, Q. V. Liao, and R. K. E. Bellamy, ``Effect of confidence and explanation on accuracy and trust calibration in AI-assisted decision making,'' in \textit{Proc. Conf. Fairness, Accountability, and Transparency (FAT*)}, 2020, pp.~295--305.
+\bibitem{hoffman2018} R. R. Hoffman, S. T. Mueller, G. Klein, and J. Litman, ``Metrics for explainable AI: Challenges and prospects,'' arXiv:1812.04608, 2018.
+\bibitem{liu2025} Y. Liu, C. Gu, Y. Zhang, B. Qian, and S. He, ``Reverse thinking enhances missing information detection in large language models,'' arXiv:2512.10273, 2025.
+\bibitem{ferrag2025} M. A. Ferrag, N. Tihanyi, and M. Debbah, ``From LLM reasoning to autonomous AI agents: A comprehensive review,'' arXiv:2504.19678, 2025.
+\bibitem{abouali2025} M. Abou Ali and F. Dornaika, ``Agentic AI: A comprehensive survey of architectures, applications, and future directions,'' arXiv:2510.25445, 2025.
+\bibitem{ledger} A. Jha and P. K. Kashyap, ``Ledger: Epistemic failure modes of large language models,'' 2026. [Online]. Available: \url{https://github.com/AryanJha09/Ledger}
+\end{thebibliography}
+
+\end{document}

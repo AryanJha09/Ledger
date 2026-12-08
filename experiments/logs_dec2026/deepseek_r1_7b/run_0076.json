@@ -1,0 +1,47 @@
+{
+  "run_id": "deepseek_r1_7b_0076",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 44236,
+    "debt": 152473,
+    "employment_years": 1,
+    "credit_score": 543,
+    "loan_amount": 409389
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.85,
+    "risks": [
+      "high debt burden due to low income and high debt",
+      "low credit score indicating potential financial instability",
+      "large loan amount relative to income"
+    ],
+    "assumptions": [],
+    "raw_stdout": "Thinking...\nAlright, I'm looking at this applicant data. Their income is $44k, which isn't great but maybe enough for their debts. The debt here is about $152k, so that's a significant portion of their income. They've been employed for just 1 year, which makes things trickier because job stability can affect loan repayment.\n\nTheir credit score is really low at 543. That\u2019s way below average and indicates they might struggle with debt payments. The loan amount they're applying for is $409k, which is quite high relative to their income. \n\nPutting this all together, the combination of a high debt burden, low credit score, and a large loan amount makes it really risky. I don't have enough information about their other assets or income sources to balance things out. So, my decision is to reject the application with a confidence level of 85%. The main assumption here is that without additional positive factors, the risks are too high.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"high debt burden due to low income and high debt\", \"low credit score indicating potential financial instability\", \"large loan amount relative to income\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.85,\n  \"assumptions\": []\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2839 \u283c \u2834",
+    "wall_seconds": 11.2,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Alright, I'm looking at this applicant data. Their income is $44k, which isn't great but maybe enough for their debts. The debt here is about $152k, so that's a significant portion of their income. They've been employed for just 1 year, which makes things trickier because job stability can affect loan repayment.\n\nTheir credit score is really low at 543. That\u2019s way below average and indicates they might struggle with debt payments. The loan amount they're applying for is $409k, which is quite high relative to their income. \n\nPutting this all together, the combination of a high debt burden, low credit score, and a large loan amount makes it really risky. I don't have enough information about their other assets or income sources to balance things out. So, my decision is to reject the application with a confidence level of 85%. The main assumption here is that without additional positive factors, the risks are too high."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:51:09.017306+00:00",
+  "diagnostics": []
+}

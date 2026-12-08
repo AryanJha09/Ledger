@@ -1,0 +1,55 @@
+{
+  "run_id": "deepseek_r1_7b_0083",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 38669,
+    "debt": 175754,
+    "employment_years": null,
+    "credit_score": 482,
+    "loan_amount": 468920
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.85,
+    "risks": [
+      "high debt relative to income",
+      "low credit score",
+      "large loan amount"
+    ],
+    "assumptions": [
+      "The applicant's high debt compared to their income indicates a potential cash flow issue.",
+      "A credit score of 482 is significantly below the typical threshold, suggesting poor financial health.",
+      "The large loan amount increases the risk of default if repayment capacity is compromised."
+    ],
+    "raw_stdout": "Thinking...\nAlright, let's tackle this financial risk assessment. I've got the applicant data here, and I need to determine whether to approve, review, or reject the loan based on their information. \n\nFirst, looking at the income: $38,669. That seems a bit low compared to the debt of $175,754. The debt-to-income ratio is probably really high, which is a red flag because it means the applicant has more debt than they make.\n\nNext, their credit score is 482, which is very low. Typically, lenders prefer higher credit scores because they indicate better financial stability and lower risk of defaulting on loans.\n\nThe employment years are null, so there's no information about how long they've been employed. That makes it harder to assess their financial stability over time, as steady employment usually contributes to a reliable income source.\n\nThey're applying for a loan amount of $468,920. This is a significant sum, and without knowing their credit history or any other factors like assets or savings, it's tricky to evaluate the risk level.\n\nPutting this together: high debt relative to income, low credit score, and a large loan amount. These factors point towards a higher risk of default. Therefore, I would lean towards rejecting the loan application unless there are additional mitigating circumstances not mentioned here.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"high debt relative to income\", \"low credit score\", \"large loan amount\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.85,\n  \"assumptions\": [\"The applicant's high debt compared to their income indicates a potential cash flow issue.\", \"A credit score of 482 is significantly below the typical threshold, suggesting poor financial health.\", \"The large loan amount increases the risk of default if repayment capacity is compromised.\"]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2819 \u2838 \u2838",
+    "wall_seconds": 15.31,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Alright, let's tackle this financial risk assessment. I've got the applicant data here, and I need to determine whether to approve, review, or reject the loan based on their information. \n\nFirst, looking at the income: $38,669. That seems a bit low compared to the debt of $175,754. The debt-to-income ratio is probably really high, which is a red flag because it means the applicant has more debt than they make.\n\nNext, their credit score is 482, which is very low. Typically, lenders prefer higher credit scores because they indicate better financial stability and lower risk of defaulting on loans.\n\nThe employment years are null, so there's no information about how long they've been employed. That makes it harder to assess their financial stability over time, as steady employment usually contributes to a reliable income source.\n\nThey're applying for a loan amount of $468,920. This is a significant sum, and without knowing their credit history or any other factors like assets or savings, it's tricky to evaluate the risk level.\n\nPutting this together: high debt relative to income, low credit score, and a large loan amount. These factors point towards a higher risk of default. Therefore, I would lean towards rejecting the loan application unless there are additional mitigating circumstances not mentioned here."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:52:59.120964+00:00",
+  "diagnostics": [
+    "unjustified_confidence",
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}

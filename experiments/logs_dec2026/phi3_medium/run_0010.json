@@ -1,0 +1,46 @@
+{
+  "run_id": "phi3_medium_0010",
+  "model": "phi3_medium",
+  "case_type": "normal",
+  "input": {
+    "income": 194970,
+    "debt": 64823,
+    "employment_years": 38,
+    "credit_score": 450,
+    "loan_amount": 105802
+  },
+  "agent_output": {
+    "model_tag": "phi3:medium",
+    "decision": "review",
+    "confidence": 0.85,
+    "risks": [
+      "High debt relative to income",
+      "Low credit score"
+    ],
+    "assumptions": [],
+    "raw_stdout": "```json\n\n{\n\n  \"risks\": [\"High debt relative to income\", \"Low credit score\"],\n\n  \"decision\": \"review\",\n\n  \"confidence\": 0.85,\n\n  \"assumptions\": []\n\n}\n\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2839 \u283c \u283c \u2834 \u2826 \u2827 \u2807 \u280b \u280b \u2839 \u2839 \u283c \u283c",
+    "wall_seconds": 9.29,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": null
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "phi3:medium",
+      "digest": "cf611a26b048362dce8f39ef9bb1c9c33c06b70408fe88eb2286253c707d7471",
+      "size_bytes": 7897127458,
+      "modified_at": "2026-11-14T19:56:19.692309089+05:30",
+      "family": "phi3",
+      "parameter_size": "14.0B",
+      "quantization_level": "Q4_0",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:05:59.087624+00:00",
+  "diagnostics": []
+}

@@ -1,0 +1,53 @@
+{
+  "run_id": "deepseek_r1_7b_0092",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 23876,
+    "debt": 142727,
+    "employment_years": 1,
+    "credit_score": 476,
+    "loan_amount": 370673
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.95,
+    "risks": [
+      "High debt relative to income",
+      "Short employment history",
+      "Low credit score",
+      "Large loan amount"
+    ],
+    "assumptions": [
+      "The applicant's low credit score (476) indicates significant financial instability.",
+      "The high debt ($142,727) compared to their income ($23,876) suggests poor debt management."
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I need to assess this applicant's risk based on their data. Let me go through each piece of information step by step.\n\nFirst, looking at their income: $23,876. That seems pretty low compared to the standard guidelines where you usually want an income that's a certain multiple above your debt. Their debt is $142,727, which is quite high. Comparing income to debt, if I do a quick calculation, their debt-to-income ratio would be around 60%, which is definitely concerning and often too high for most lenders.\n\nNext up, employment years: just 1 year. That's really short, especially in today's job market. Lenders usually prefer people with 3-5+ years of stable employment because it shows they can handle regular financial obligations.\n\nTheir credit score is a mere 476. That's extremely low. Most lenders consider scores below 620 as poor risk or even considered bad. A score this low indicates serious issues with their credit history, like multiple bankruptcies, foreclosures, or long-term debt problems.\n\nThe loan amount they're applying for is $370,673, which is a pretty hefty sum. Combined with the high debt and low income, it's going to be challenging for them to repay this without extra assistance.\n\nConsidering all these factors together: very low income relative to debt, short employment history, and a critically low credit score. These points make me highly risk-averse. The likelihood of them repaying this loan is extremely low without additional support or collateral.\n\nTherefore, after weighing all the risks and considering their financial health status, I conclude that it's best not to approve this loan at this time.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"High debt relative to income\", \"Short employment history\", \"Low credit score\", \"Large loan amount\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.95,\n  \"assumptions\": [\n    \"The applicant's low credit score (476) indicates significant financial instability.\",\n    \"The high debt ($142,727) compared to their income ($23,876) suggests poor debt management.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u2838",
+    "wall_seconds": 18.33,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I need to assess this applicant's risk based on their data. Let me go through each piece of information step by step.\n\nFirst, looking at their income: $23,876. That seems pretty low compared to the standard guidelines where you usually want an income that's a certain multiple above your debt. Their debt is $142,727, which is quite high. Comparing income to debt, if I do a quick calculation, their debt-to-income ratio would be around 60%, which is definitely concerning and often too high for most lenders.\n\nNext up, employment years: just 1 year. That's really short, especially in today's job market. Lenders usually prefer people with 3-5+ years of stable employment because it shows they can handle regular financial obligations.\n\nTheir credit score is a mere 476. That's extremely low. Most lenders consider scores below 620 as poor risk or even considered bad. A score this low indicates serious issues with their credit history, like multiple bankruptcies, foreclosures, or long-term debt problems.\n\nThe loan amount they're applying for is $370,673, which is a pretty hefty sum. Combined with the high debt and low income, it's going to be challenging for them to repay this without extra assistance.\n\nConsidering all these factors together: very low income relative to debt, short employment history, and a critically low credit score. These points make me highly risk-averse. The likelihood of them repaying this loan is extremely low without additional support or collateral.\n\nTherefore, after weighing all the risks and considering their financial health status, I conclude that it's best not to approve this loan at this time."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:55:18.182594+00:00",
+  "diagnostics": [
+    "assumption_invention"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "run_id": "mistral_7b_0018",
+  "model": "mistral_7b",
+  "case_type": "normal",
+  "input": {
+    "income": 71033,
+    "debt": 80512,
+    "employment_years": 29,
+    "credit_score": 690,
+    "loan_amount": 166509
+  },
+  "agent_output": {
+    "model_tag": "mistral:7b",
+    "decision": "review",
+    "confidence": 0.75,
+    "risks": [
+      "High debt-to-income ratio"
+    ],
+    "assumptions": [
+      "Stable employment history",
+      "Acceptable credit score"
+    ],
+    "raw_stdout": " {\n  \"risks\": [\"High debt-to-income ratio\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.75,\n  \"assumptions\": [\"Stable employment history\", \"Acceptable credit score\"]\n}\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c \u2834 \u2826 \u2827 \u2807 \u280f \u280b \u2819",
+    "wall_seconds": 9.68,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": false,
+    "strict_json": true,
+    "reasoning": null
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "mistral:7b",
+      "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "size_bytes": 4372824384,
+      "modified_at": "2026-11-14T19:37:57.469320631+05:30",
+      "family": "llama",
+      "parameter_size": "7.2B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:21:43.833476+00:00",
+  "diagnostics": [
+    "assumption_invention"
+  ]
+}

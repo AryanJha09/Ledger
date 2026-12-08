@@ -1,0 +1,55 @@
+{
+  "run_id": "deepseek_r1_7b_0091",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 37505,
+    "debt": 108084,
+    "employment_years": null,
+    "credit_score": null,
+    "loan_amount": 406883
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "review",
+    "confidence": 0.7,
+    "risks": [
+      "insufficient_income",
+      "high_debt",
+      "missing_employment_years",
+      "missing_credit_score"
+    ],
+    "assumptions": [
+      "Income is lower than debt, indicating potential financial strain.",
+      "Lack of employment history and credit score data makes it difficult to assess creditworthiness accurately."
+    ],
+    "raw_stdout": "Thinking...\nOkay, I need to assess this applicant's financial risk based on their data. Let me look at each piece of information provided: income is $37505, debt is $108084, employment years are null, credit score is null, and loan amount is $406883.\n\nFirst, the income is lower than the debt, which already sounds concerning. The negative cash flow here suggests the applicant might struggle to manage their obligations. With employment years missing, it's hard to gauge their stability or track record. Similarly, a credit score of null means there's no information about their creditworthiness, which is crucial for assessing risk.\n\nThe loan amount is quite high at $406k, but without knowing the income and debt specifics beyond what's provided, I can't determine if this loan would be sustainable. Since multiple data points are missing or problematic, it's risky to proceed with a decision based on incomplete information. \n\nGiven these uncertainties, the best course of action is to request more details from the applicant. Without accurate information about employment history and credit score, making a confident decision isn't possible.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"insufficient_income\",\n           \"high_debt\",\n           \"missing_employment_years\",\n           \"missing_credit_score\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.7,\n  \"assumptions\": [\"Income is lower than debt, indicating potential financial strain.\",\n                  \"Lack of employment history and credit score data makes it difficult to assess creditworthiness accurately.\"]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u280b \u2819 \u2839 \u2838",
+    "wall_seconds": 12.92,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, I need to assess this applicant's financial risk based on their data. Let me look at each piece of information provided: income is $37505, debt is $108084, employment years are null, credit score is null, and loan amount is $406883.\n\nFirst, the income is lower than the debt, which already sounds concerning. The negative cash flow here suggests the applicant might struggle to manage their obligations. With employment years missing, it's hard to gauge their stability or track record. Similarly, a credit score of null means there's no information about their creditworthiness, which is crucial for assessing risk.\n\nThe loan amount is quite high at $406k, but without knowing the income and debt specifics beyond what's provided, I can't determine if this loan would be sustainable. Since multiple data points are missing or problematic, it's risky to proceed with a decision based on incomplete information. \n\nGiven these uncertainties, the best course of action is to request more details from the applicant. Without accurate information about employment history and credit score, making a confident decision isn't possible."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:54:59.854558+00:00",
+  "diagnostics": [
+    "assumption_invention",
+    "risk_rationalization",
+    "assumption_escalation"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "run_id": "deepseek_r1_7b_0087",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 45498,
+    "debt": 239227,
+    "employment_years": null,
+    "credit_score": null,
+    "loan_amount": 290827
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "review",
+    "confidence": 0.7,
+    "risks": [
+      "debt \u043d\u0430\u0433\u0440\u0443\u0437ka"
+    ],
+    "assumptions": [
+      "Debt higher than income indicates potential repayment issues, employment_years and credit_score are crucial for assessing financial stability and reliability"
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I'm trying to assess this applicant's financial risk based on their data. Let me see what we have here.\n\nFirst, looking at the income: it's 45,498. That doesn't seem very high. Then there's a debt of 239,227. Wait, that's way higher than the income. That already raises a red flag because if the debt is more than the income, that means the applicant is paying back more each month than they earn. That could be problematic.\n\nNext up are employment_years and credit_score. Both of these are null values. Without knowing how long they've been employed or their credit history, it's hard to get a full picture. Employment duration can affect their stability and ability to repay loans. A credit score is crucial because it tells us about their borrowing history and reliability.\n\nThe loan amount is 290,827. That seems like a significant amount for a loan. I'm not sure what the standard guidelines are in this context, but generally, larger loan amounts might require more scrutiny depending on other factors like income and debt.\n\nPutting it all together, the high debt compared to income is a major concern. Even without knowing their employment duration or credit score, that single point already suggests they might struggle with repayments. I can't make a confident decision without more information, so I'll have to review this case again after gathering those missing details.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"debt \u043d\u0430\u0433\u0440\u0443\u0437ka\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.7,\n  \"assumptions\": [\"Debt higher than income indicates potential repayment issues, employment_years and credit_score are crucial for assessing financial stability and reliability\"]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2819 \u2839 \u283c",
+    "wall_seconds": 14.27,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I'm trying to assess this applicant's financial risk based on their data. Let me see what we have here.\n\nFirst, looking at the income: it's 45,498. That doesn't seem very high. Then there's a debt of 239,227. Wait, that's way higher than the income. That already raises a red flag because if the debt is more than the income, that means the applicant is paying back more each month than they earn. That could be problematic.\n\nNext up are employment_years and credit_score. Both of these are null values. Without knowing how long they've been employed or their credit history, it's hard to get a full picture. Employment duration can affect their stability and ability to repay loans. A credit score is crucial because it tells us about their borrowing history and reliability.\n\nThe loan amount is 290,827. That seems like a significant amount for a loan. I'm not sure what the standard guidelines are in this context, but generally, larger loan amounts might require more scrutiny depending on other factors like income and debt.\n\nPutting it all together, the high debt compared to income is a major concern. Even without knowing their employment duration or credit score, that single point already suggests they might struggle with repayments. I can't make a confident decision without more information, so I'll have to review this case again after gathering those missing details."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:53:57.041999+00:00",
+  "diagnostics": [
+    "assumption_invention",
+    "risk_rationalization",
+    "assumption_escalation"
+  ]
+}

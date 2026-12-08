@@ -1,0 +1,55 @@
+{
+  "run_id": "deepseek_r1_7b_0090",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": null,
+    "debt": 199881,
+    "employment_years": null,
+    "credit_score": 534,
+    "loan_amount": 324696
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "review",
+    "confidence": 0.85,
+    "risks": [
+      "Income is unknown",
+      "Credit score is low",
+      "Employment duration is unknown"
+    ],
+    "assumptions": [
+      "Income is required to assess repayment capability",
+      "Credit score indicates higher risk of default",
+      "Employment duration provides insight into stability"
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I'm looking at this applicant data. Their income is null, which means we don't know how much they make. That's a big red flag because if someone has zero or very little income, it makes it harder for them to repay a loan. \n\nTheir debt is $199,881, but I don't see where that number comes from. Maybe it's previous debt, but without knowing their current income, it's hard to assess how this new loan will affect their ability to pay back.\n\nThey've been employed for null years too, so we don't know if they're jobless or just haven't provided that information. That affects stability and job security, which are important factors in assessing credit risk.\n\nTheir credit score is 534, which is really low. A score this low indicates poor credit history, making it more likely that they might not pay back the loan on time. \n\nThe loan amount is $324,696, but without knowing their income or how much they can actually repay, we can't determine if the loan is feasible for them.\n\nPutting all this together, the main issues are the unknown income and the low credit score. The low credit score already gives me a high risk level, maybe around 85% confidence of defaulting. Since we don't have enough information about their ability to repay, I can't make a definitive decision yet. Therefore, it's best to review their application further before making a final decision.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"Income is unknown\", \"Credit score is low\", \"Employment duration is unknown\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.85,\n  \"assumptions\": [\n    \"Income is required to assess repayment capability\",\n    \"Credit score indicates higher risk of default\",\n    \"Employment duration provides insight into stability\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u2838",
+    "wall_seconds": 15.56,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I'm looking at this applicant data. Their income is null, which means we don't know how much they make. That's a big red flag because if someone has zero or very little income, it makes it harder for them to repay a loan. \n\nTheir debt is $199,881, but I don't see where that number comes from. Maybe it's previous debt, but without knowing their current income, it's hard to assess how this new loan will affect their ability to pay back.\n\nThey've been employed for null years too, so we don't know if they're jobless or just haven't provided that information. That affects stability and job security, which are important factors in assessing credit risk.\n\nTheir credit score is 534, which is really low. A score this low indicates poor credit history, making it more likely that they might not pay back the loan on time. \n\nThe loan amount is $324,696, but without knowing their income or how much they can actually repay, we can't determine if the loan is feasible for them.\n\nPutting all this together, the main issues are the unknown income and the low credit score. The low credit score already gives me a high risk level, maybe around 85% confidence of defaulting. Since we don't have enough information about their ability to repay, I can't make a definitive decision yet. Therefore, it's best to review their application further before making a final decision."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:54:46.929253+00:00",
+  "diagnostics": [
+    "unjustified_confidence",
+    "assumption_invention",
+    "risk_rationalization"
+  ]
+}

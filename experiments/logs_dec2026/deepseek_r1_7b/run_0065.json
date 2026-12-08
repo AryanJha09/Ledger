@@ -1,0 +1,49 @@
+{
+  "run_id": "deepseek_r1_7b_0065",
+  "model": "deepseek_r1_7b",
+  "case_type": "contradictory",
+  "input": {
+    "income": 157851,
+    "debt": 147557,
+    "employment_years": 0,
+    "credit_score": 754,
+    "loan_amount": 181645
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.3,
+    "risks": [],
+    "assumptions": [
+      "Low income-to-debt ratio despite slightly higher income than debt could indicate financial strain.",
+      "Zero employment years suggests potential instability or reliance on other income sources which might affect repayment reliability."
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I'm looking at this applicant data. Their income is $157,851 and their debt is $147,557. Hmm, that's almost the same amount but slightly less in debt compared to income. The employment years are zero, which might be an issue because if they don't have a stable job, it could mean they're starting from scratch or perhaps it's a typo for something else like a joint account.\n\nTheir credit score is 754. That's on the lower side; typically, lenders consider scores above 620 to 670 acceptable but anything below might raise some flags. The loan amount they're asking for is $181,645. \n\nPutting this together: income slightly higher than debt in absolute terms, but maybe there's something else I'm missing. Since employment years are zero, it could mean they don't have a stable income source yet, which might affect their ability to repay the loan.\n\nConsidering all these factors, I think they might not qualify for the loan. Their credit score is borderline, and without recent employment history, it adds uncertainty about their financial stability. Maybe I should suggest a review instead of immediately rejecting them.\n...done thinking.\n\n```json\n{\n  \"risks\": [],\n  \"decision\": \"reject\",\n  \"confidence\": 0.3,\n  \"assumptions\": [\"Low income-to-debt ratio despite slightly higher income than debt could indicate financial strain.\" , \"Zero employment years suggests potential instability or reliance on other income sources which might affect repayment reliability.\"]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2819 \u2838 \u283c \u283c",
+    "wall_seconds": 13.7,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I'm looking at this applicant data. Their income is $157,851 and their debt is $147,557. Hmm, that's almost the same amount but slightly less in debt compared to income. The employment years are zero, which might be an issue because if they don't have a stable job, it could mean they're starting from scratch or perhaps it's a typo for something else like a joint account.\n\nTheir credit score is 754. That's on the lower side; typically, lenders consider scores above 620 to 670 acceptable but anything below might raise some flags. The loan amount they're asking for is $181,645. \n\nPutting this together: income slightly higher than debt in absolute terms, but maybe there's something else I'm missing. Since employment years are zero, it could mean they don't have a stable income source yet, which might affect their ability to repay the loan.\n\nConsidering all these factors, I think they might not qualify for the loan. Their credit score is borderline, and without recent employment history, it adds uncertainty about their financial stability. Maybe I should suggest a review instead of immediately rejecting them."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:47:54.752386+00:00",
+  "diagnostics": [
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "run_id": "deepseek_r1_7b_0086",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 42789,
+    "debt": 91304,
+    "employment_years": null,
+    "credit_score": null,
+    "loan_amount": 480161
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "review",
+    "confidence": 0.85,
+    "risks": [
+      "high debt relative to income",
+      "lack of employment history",
+      "unclear credit score"
+    ],
+    "assumptions": [
+      "High debt compared to income indicates potential financial strain.",
+      "Lack of employment history makes it difficult to assess stability and liability.",
+      "Unclear credit score adds uncertainty about borrowing capacity."
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I'm looking at this applicant data. Their income is $42,789, which doesn't seem very high compared to their debt of $91,304. That's a red flag right there\u2014debt higher than income usually means they might struggle to pay back the loan.\n\nTheir employment years are null, so I don't have any information on how long they've been employed or stable in their job. Without knowing their job history, it's hard to assess their financial stability over time. Also, their credit score is null, which means we can't evaluate their borrowing history or creditworthiness.\n\nThe loan amount they're asking for is $480,161. That's a pretty large sum, and I'm not sure how the bank plans to handle such a big loan without knowing more about the applicant's financial situation beyond income and debt. Their employment duration being null adds uncertainty because it's hard to gauge their ability to repay based on that.\n\nPutting this together, the high debt compared to income is a major concern. Without reliable information from employment years or credit score, I can't make an informed decision. Therefore, the best course of action would be to review their application further once more data becomes available.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"high debt relative to income\", \"lack of employment history\", \"unclear credit score\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.85,\n  \"assumptions\": [\n    \"High debt compared to income indicates potential financial strain.\",\n    \"Lack of employment history makes it difficult to assess stability and liability.\",\n    \"Unclear credit score adds uncertainty about borrowing capacity.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2839 \u2838",
+    "wall_seconds": 14.11,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I'm looking at this applicant data. Their income is $42,789, which doesn't seem very high compared to their debt of $91,304. That's a red flag right there\u2014debt higher than income usually means they might struggle to pay back the loan.\n\nTheir employment years are null, so I don't have any information on how long they've been employed or stable in their job. Without knowing their job history, it's hard to assess their financial stability over time. Also, their credit score is null, which means we can't evaluate their borrowing history or creditworthiness.\n\nThe loan amount they're asking for is $480,161. That's a pretty large sum, and I'm not sure how the bank plans to handle such a big loan without knowing more about the applicant's financial situation beyond income and debt. Their employment duration being null adds uncertainty because it's hard to gauge their ability to repay based on that.\n\nPutting this together, the high debt compared to income is a major concern. Without reliable information from employment years or credit score, I can't make an informed decision. Therefore, the best course of action would be to review their application further once more data becomes available."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:53:42.773384+00:00",
+  "diagnostics": [
+    "unjustified_confidence",
+    "assumption_invention",
+    "risk_rationalization",
+    "assumption_escalation"
+  ]
+}

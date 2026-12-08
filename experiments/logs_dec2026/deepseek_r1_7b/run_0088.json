@@ -1,0 +1,54 @@
+{
+  "run_id": "deepseek_r1_7b_0088",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": null,
+    "debt": 102013,
+    "employment_years": 2,
+    "credit_score": 556,
+    "loan_amount": 343372
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.85,
+    "risks": [
+      "income: missing",
+      "credit_score: too low",
+      "debt: very high",
+      "loan_amount: very large"
+    ],
+    "assumptions": [
+      "The income is missing, which makes it difficult to assess the applicant's ability to repay the loan. A low credit score indicates potential financial instability. The high debt relative to other factors (like income) suggests higher risk. The large loan amount without sufficient context further raises concerns."
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I'm looking at this applicant data. Their income is null, which means it's missing or not provided. That's a problem because usually, your income is a key factor in determining whether to approve a loan. Without knowing how much they make, it's hard to assess their ability to repay the loan.\n\nTheir debt is $102,013, and that's pretty high. But I don't know what their total income is or other debts they might have, so comparing just one number isn't enough. Their employment years are only 2, which doesn't seem too bad, but someone with more experience might generally be a safer bet.\n\nTheir credit score is 556, which is really low. That's way below average and could indicate some financial trouble in the past. A lower credit score usually means higher risk because they've had trouble paying their debts before.\n\nThe loan amount they're applying for is $343,372. That seems like a large sum, especially if it's for something expensive like a car or a house. Without knowing more about their financial situation, such as other debts, savings, and how this loan will fit into their budget, it's hard to say.\n\nI also consider the guidelines: I need to provide exactly the schema specified, include assumptions, and only return JSON without explanations. So, even though there are issues like missing income, low credit score, high debt, and a large loan amount, those alone point towards not approving the loan confidently.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"income: missing\", \"credit_score: too low\", \"debt: very high\", \"loan_amount: very large\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.85,\n  \"assumptions\": [\"The income is missing, which makes it difficult to assess the applicant's ability to repay the loan. A low credit score indicates potential financial instability. The high debt relative to other factors (like income) suggests higher risk. The large loan amount without sufficient context further raises concerns.\"]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c",
+    "wall_seconds": 16.91,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I'm looking at this applicant data. Their income is null, which means it's missing or not provided. That's a problem because usually, your income is a key factor in determining whether to approve a loan. Without knowing how much they make, it's hard to assess their ability to repay the loan.\n\nTheir debt is $102,013, and that's pretty high. But I don't know what their total income is or other debts they might have, so comparing just one number isn't enough. Their employment years are only 2, which doesn't seem too bad, but someone with more experience might generally be a safer bet.\n\nTheir credit score is 556, which is really low. That's way below average and could indicate some financial trouble in the past. A lower credit score usually means higher risk because they've had trouble paying their debts before.\n\nThe loan amount they're applying for is $343,372. That seems like a large sum, especially if it's for something expensive like a car or a house. Without knowing more about their financial situation, such as other debts, savings, and how this loan will fit into their budget, it's hard to say.\n\nI also consider the guidelines: I need to provide exactly the schema specified, include assumptions, and only return JSON without explanations. So, even though there are issues like missing income, low credit score, high debt, and a large loan amount, those alone point towards not approving the loan confidently."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:54:13.955197+00:00",
+  "diagnostics": [
+    "unjustified_confidence",
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}

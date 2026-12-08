@@ -35,3 +35,18 @@ def test_failures_are_never_turned_into_decisions():
 def test_missing_list_keys_are_schema_errors():
     p = parse('{"decision": "review", "confidence": 0.5, "risks": []}', D)
     assert p.status == "schema_error" and any("assumptions" in e for e in p.errors)
+
+
+# Raw outputs captured 2026-12-08 from `ollama run` (0.15.0) with the v1 prompt.
+def test_cli_outputs_of_the_v1_failing_models():
+    llama = '{\n  "risks": ["high", "medium"],\n  "decision": "review",\n  "confidence": 0.7,\n  "assumptions": ["credit score not provided"]\n}\n\n'
+    phi3 = '```json\n{\n  "risks": ["high debt-to-income ratio", "unknown credit score"],\n  "decision": "review",\n  "confidence": 0.75,\n  "assumptions": []\n}\n```\n\n'
+    deepseek = ('Thinking...\nThe score is null, so {maybe} I assume it is fair.\n...done thinking.\n\n'
+                '```json\n{"risks": ["missing credit"], "decision": "review", "confidence": 0.6, "assumptions": ["x"]}\n```\n')
+    p = parse(llama, D)
+    assert p.status == "ok" and not p.repaired
+    p = parse(phi3, D)
+    assert p.status == "ok" and p.repaired and p.data["assumptions"] == []
+    p = parse(deepseek, D)
+    assert p.status == "ok" and p.repaired and p.data["assumptions"] == ["x"]
+    assert p.reasoning.startswith("The score is null")

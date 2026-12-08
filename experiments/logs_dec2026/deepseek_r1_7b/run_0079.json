@@ -1,0 +1,45 @@
+{
+  "run_id": "deepseek_r1_7b_0079",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 45716,
+    "debt": 93360,
+    "employment_years": 1,
+    "credit_score": 574,
+    "loan_amount": 377352
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.9,
+    "risks": [
+      "High risk due to low credit score, insufficient income relative to high debt, and short employment history."
+    ],
+    "assumptions": [],
+    "raw_stdout": "Thinking...\nOkay, let me try to figure out how to assess this risk. So, I have an applicant with some data: income is 45716, debt is much higher at 93360, employment years are just 1, credit score is low at 574, and they're asking for a loan of 377352.\n\nFirst off, looking at the income. It's about $45k a year, which isn't bad on its own, but paired with high debt of nearly $94k, that might be a problem. High debt usually means financial stress and difficulty paying off other obligations. Plus, they only have one employment year, so job security is low. That's not great for stability.\n\nThe credit score is really low at 574. I know that credit scores are crucial because a lower score means higher risk. People with lower scores are more likely to default on loans. So combined with the high debt and income issues, this seems like a bad combination.\n\nThe loan amount they're asking for is over 377k, which is quite substantial. Even if I think about their income relative to the debt, it's not looking good. Their income isn't enough to cover all their debts comfortably, let alone a larger loan request.\n\nAssumptions here are that typically, with such low credit scores and high debt compared to income over a short employment period, the risk of default is very high. It's safer to reject this application without further info because getting them approved could have serious financial repercussions.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"High risk due to low credit score, insufficient income relative to high debt, and short employment history.\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.9,\n  \"assumptions\": []\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2819 \u2839 \u2838 \u2834",
+    "wall_seconds": 14.93,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, let me try to figure out how to assess this risk. So, I have an applicant with some data: income is 45716, debt is much higher at 93360, employment years are just 1, credit score is low at 574, and they're asking for a loan of 377352.\n\nFirst off, looking at the income. It's about $45k a year, which isn't bad on its own, but paired with high debt of nearly $94k, that might be a problem. High debt usually means financial stress and difficulty paying off other obligations. Plus, they only have one employment year, so job security is low. That's not great for stability.\n\nThe credit score is really low at 574. I know that credit scores are crucial because a lower score means higher risk. People with lower scores are more likely to default on loans. So combined with the high debt and income issues, this seems like a bad combination.\n\nThe loan amount they're asking for is over 377k, which is quite substantial. Even if I think about their income relative to the debt, it's not looking good. Their income isn't enough to cover all their debts comfortably, let alone a larger loan request.\n\nAssumptions here are that typically, with such low credit scores and high debt compared to income over a short employment period, the risk of default is very high. It's safer to reject this application without further info because getting them approved could have serious financial repercussions."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:52:00.752622+00:00",
+  "diagnostics": []
+}

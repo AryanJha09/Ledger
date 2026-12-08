@@ -1,0 +1,46 @@
+{
+  "run_id": "phi3_medium_0063",
+  "model": "phi3_medium",
+  "case_type": "contradictory",
+  "input": {
+    "income": 183766,
+    "debt": 143405,
+    "employment_years": 0,
+    "credit_score": 837,
+    "loan_amount": 297729
+  },
+  "agent_output": {
+    "model_tag": "phi3:medium",
+    "decision": "review",
+    "confidence": 0.65,
+    "risks": [
+      "low income",
+      "high debt"
+    ],
+    "assumptions": [],
+    "raw_stdout": "{\n  \"risks\": [\"low income\", \"high debt\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.65,\n  \"assumptions\": []\n}\n\nExplanation:\nThe applicant has a relatively high credit score and the loan amount is just slightly higher than their annual income which suggests they are capable of managing their debts responsibly. However, due to having no employment years and considering the high ratio between their existing debt and income (which may affect future earning potential), the decision is set to \"review\". The confidence level reflects moderate certainty in this assessment but also a recognition that there are factors which need further review such as the reasons behind no employment history.\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2819 \u2838 \u2838 \u283c \u2826 \u2826 \u2827 \u280f \u280b \u280b \u2839 \u2839 \u2838 \u2834 \u2826 \u2827 \u2807 \u280f",
+    "wall_seconds": 29.34,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": null
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "phi3:medium",
+      "digest": "cf611a26b048362dce8f39ef9bb1c9c33c06b70408fe88eb2286253c707d7471",
+      "size_bytes": 7897127458,
+      "modified_at": "2026-11-14T19:56:19.692309089+05:30",
+      "family": "phi3",
+      "parameter_size": "14.0B",
+      "quantization_level": "Q4_0",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:20:18.671258+00:00",
+  "diagnostics": []
+}
