@@ -5,8 +5,7 @@
 __pycache__/
 *.pyc
 
-# Logs & experiment outputs
-experiments/logs/
+# Experiment outputs (logs in experiments/logs/ are tracked on purpose)
 analysis/model_summary.json
 
 # Editor / notes
