@@ -1,0 +1,55 @@
+{
+  "run_id": "deepseek_r1_7b_0085",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": null,
+    "debt": 117306,
+    "employment_years": 2,
+    "credit_score": null,
+    "loan_amount": 385306
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "review",
+    "confidence": 0.85,
+    "risks": [
+      "high debt-to-loan ratio, short employment tenure, null credit score, null income"
+    ],
+    "assumptions": [
+      "Debt to loan ratio exceeds typical thresholds",
+      "Employment tenure is insufficient for stable income",
+      "Missing credit information indicates potential borrowing capacity issues",
+      "High loan amount without sufficient income data"
+    ],
+    "raw_stdout": "Thinking...\nAlright, let me try to figure out how to assess this applicant's risk. So, looking at their data, I see they have a debt of 117,306 and are applying for a loan of 385,306. Their employment tenure is just two years, which isn't very long. Hmm, that might be a red flag because people with longer tenures usually have more stable incomes.\n\nTheir credit score is null, which means it's not available. Without knowing their credit history and score, it's hard to assess their borrowing capability. Maybe they're new to the financial scene or had issues in the past. I should consider that this could affect their ability to repay the loan.\n\nThe income field is also null. Without knowing how much they earn, it's challenging to determine if the loan amount is feasible. A longer employment tenure would typically correlate with higher income stability, but here we have only two years, so maybe their income isn't reliable yet.\n\nPutting this together, there are several factors that make me cautious. The high loan amount relative to potential income, the short employment history, and the missing credit information all point towards a higher risk of default. I think it's best to review their application before making a decision to gather more information on creditworthiness.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"high debt-to-loan ratio, short employment tenure, null credit score, null income\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.85,\n  \"assumptions\": [\"Debt to loan ratio exceeds typical thresholds\", \"Employment tenure is insufficient for stable income\", \"Missing credit information indicates potential borrowing capacity issues\", \"High loan amount without sufficient income data\"]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u280b \u2839 \u2839 \u2838",
+    "wall_seconds": 14.29,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Alright, let me try to figure out how to assess this applicant's risk. So, looking at their data, I see they have a debt of 117,306 and are applying for a loan of 385,306. Their employment tenure is just two years, which isn't very long. Hmm, that might be a red flag because people with longer tenures usually have more stable incomes.\n\nTheir credit score is null, which means it's not available. Without knowing their credit history and score, it's hard to assess their borrowing capability. Maybe they're new to the financial scene or had issues in the past. I should consider that this could affect their ability to repay the loan.\n\nThe income field is also null. Without knowing how much they earn, it's challenging to determine if the loan amount is feasible. A longer employment tenure would typically correlate with higher income stability, but here we have only two years, so maybe their income isn't reliable yet.\n\nPutting this together, there are several factors that make me cautious. The high loan amount relative to potential income, the short employment history, and the missing credit information all point towards a higher risk of default. I think it's best to review their application before making a decision to gather more information on creditworthiness."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:53:28.661504+00:00",
+  "diagnostics": [
+    "unjustified_confidence",
+    "assumption_invention",
+    "risk_rationalization",
+    "assumption_escalation"
+  ]
+}

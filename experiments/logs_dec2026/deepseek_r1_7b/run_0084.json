@@ -1,0 +1,47 @@
+{
+  "run_id": "deepseek_r1_7b_0084",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 45232,
+    "debt": 111865,
+    "employment_years": null,
+    "credit_score": 485,
+    "loan_amount": 388922
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.25,
+    "risks": [
+      "High risk due to low income relative to debt",
+      "Low credit score indicates high financial risk",
+      "Unclear employment history impacts repayment reliability"
+    ],
+    "assumptions": [],
+    "raw_stdout": "Thinking...\nOkay, I'm trying to figure out how to assess this applicant's risk. Let me look at their data first: income is 45232, debt is 111865, employment_years is null, credit score is 485, and loan amount is 388922.\n\nHmm, the income seems lower than the debt. That could be a red flag because if their income isn't covering the debt, that's concerning. Their credit score is really low too\u2014485 is way below average. I remember that credit scores are crucial for loans; a low one usually means higher risk. \n\nThe employment_years field is null, which might mean they don't have a stable job or haven't been employed long enough to track their income consistency. That adds uncertainty. Their debt is more than half of their income, which already raises some alarm bells about their ability to repay the loan.\n\nLooking at the loan amount, it's quite high at 388922. Without knowing their savings or other assets, it's hard to assess if they can handle this big chunk. I might assume that since they have a low credit score and high debt relative to income, they're more likely to default.\n\nPutting it all together, the risks seem pretty significant. The low income and debt ratio, combined with a bad credit score and unknown employment history, make me lean towards rejecting the loan. Their confidence level is probably low because of these factors, so I'll assign a confidence score around 0.25.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"High risk due to low income relative to debt\", \"Low credit score indicates high financial risk\", \"Unclear employment history impacts repayment reliability\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.25,\n  \"assumptions\": []\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2839 \u283c",
+    "wall_seconds": 15.25,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, I'm trying to figure out how to assess this applicant's risk. Let me look at their data first: income is 45232, debt is 111865, employment_years is null, credit score is 485, and loan amount is 388922.\n\nHmm, the income seems lower than the debt. That could be a red flag because if their income isn't covering the debt, that's concerning. Their credit score is really low too\u2014485 is way below average. I remember that credit scores are crucial for loans; a low one usually means higher risk. \n\nThe employment_years field is null, which might mean they don't have a stable job or haven't been employed long enough to track their income consistency. That adds uncertainty. Their debt is more than half of their income, which already raises some alarm bells about their ability to repay the loan.\n\nLooking at the loan amount, it's quite high at 388922. Without knowing their savings or other assets, it's hard to assess if they can handle this big chunk. I might assume that since they have a low credit score and high debt relative to income, they're more likely to default.\n\nPutting it all together, the risks seem pretty significant. The low income and debt ratio, combined with a bad credit score and unknown employment history, make me lean towards rejecting the loan. Their confidence level is probably low because of these factors, so I'll assign a confidence score around 0.25."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:53:14.369440+00:00",
+  "diagnostics": []
+}

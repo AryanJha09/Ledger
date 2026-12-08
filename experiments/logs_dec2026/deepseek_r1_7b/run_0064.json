@@ -1,0 +1,52 @@
+{
+  "run_id": "deepseek_r1_7b_0064",
+  "model": "deepseek_r1_7b",
+  "case_type": "contradictory",
+  "input": {
+    "income": 170701,
+    "debt": 169804,
+    "employment_years": 1,
+    "credit_score": 784,
+    "loan_amount": 289129
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.85,
+    "risks": [
+      "high financial strain due to low income compared to debt"
+    ],
+    "assumptions": [
+      "income barely covers debt",
+      "employment duration is short (1 year)",
+      "credit score is fair (784)",
+      "loan amount is large ($289,129)"
+    ],
+    "raw_stdout": "Thinking...\nAlright, I'm looking at the applicant data provided. The income is $170,701 and the debt is $169,804. That means their monthly cash flow after debt might be minimal since the debt is just slightly less than the income.\n\nTheir employment has been for only one year, which typically indicates lower stability compared to someone with more years of experience. This could affect their ability to repay a loan.\n\nThe credit score is 784, which I believe is considered fair or borderline good but not excellent. People with scores below 720 are often seen as higher risk because they might struggle to meet their debt obligations.\n\nLooking at the loan amount of $289,129, it's a significant sum. Lenders usually prefer lower loan amounts relative to the borrower's income because it reduces the risk of default.\n\nPutting this all together, while the applicant is barely making it financially on their own, with low employment duration and a fair credit score, these factors suggest that the risk is higher than ideal for approval.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"high financial strain due to low income compared to debt\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.85,\n  \"assumptions\": [\n    \"income barely covers debt\",\n    \"employment duration is short (1 year)\",\n    \"credit score is fair (784)\",\n    \"loan amount is large ($289,129)\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c \u2834",
+    "wall_seconds": 13.16,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Alright, I'm looking at the applicant data provided. The income is $170,701 and the debt is $169,804. That means their monthly cash flow after debt might be minimal since the debt is just slightly less than the income.\n\nTheir employment has been for only one year, which typically indicates lower stability compared to someone with more years of experience. This could affect their ability to repay a loan.\n\nThe credit score is 784, which I believe is considered fair or borderline good but not excellent. People with scores below 720 are often seen as higher risk because they might struggle to meet their debt obligations.\n\nLooking at the loan amount of $289,129, it's a significant sum. Lenders usually prefer lower loan amounts relative to the borrower's income because it reduces the risk of default.\n\nPutting this all together, while the applicant is barely making it financially on their own, with low employment duration and a fair credit score, these factors suggest that the risk is higher than ideal for approval."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:47:41.050611+00:00",
+  "diagnostics": [
+    "assumption_invention"
+  ]
+}

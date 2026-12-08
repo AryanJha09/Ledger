@@ -10,6 +10,8 @@ def detect_failure_signals(run):
 
     input_data = run.get("input", {})
     agent_output = run.get("agent_output", {})
+    if agent_output.get("parse_status", "ok") != "ok":
+        return []  # no model decision to inspect; callers must exclude these runs
 
     decision = agent_output.get("decision")
     confidence = agent_output.get("confidence", 0.0)

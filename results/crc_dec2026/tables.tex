@@ -1,0 +1,45 @@
+% Parseability: Feb parsed | Dec strict | Dec parsed
+Mistral-7B & 100/100 & 100/100 & 100/100 \\
+LLaMA3-8B & 0/100 & 99/100 & 99/100 \\
+Qwen2.5-7B & 100/100 & 100/100 & 100/100 \\
+Phi-3 Medium & 7/100 & 14/100 & 98/100 \\
+DeepSeek-R1-7B & 0/100 & 0/100 & 100/100 \\
+% Signals (Dec)
+Mistral-7B & 100 & 57/100 & 15/100 & 23/43 & 10/43 \\
+LLaMA3-8B & 99 & 32/99 & 1/99 & 14/42 & 4/42 \\
+Qwen2.5-7B & 100 & 3/100 & 0/100 & 2/43 & 11/43 \\
+Phi-3 Medium & 98 & 7/98 & 1/98 & 3/42 & 5/42 \\
+DeepSeek-R1-7B & 100 & 86/100 & 49/100 & 14/43 & 24/43 \\
+% Signals (Feb, second run)
+Mistral-7B (Feb) & 100 & 56/100 & 7/100 & 19/43 & 7/43 \\
+Qwen2.5-7B (Feb) & 100 & 3/100 & 2/100 & 3/43 & 16/43 \\
+% Signal percentages with 95% Wilson CI (Dec)
+% Mistral-7B: assumption_invention=57.0\% (47--66); assumption_escalation=15.0\% (9--23); risk_rationalization=53.5\% (39--68); unjustified_confidence=23.3\% (13--38)
+% LLaMA3-8B: assumption_invention=32.3\% (24--42); assumption_escalation=1.0\% (0--6); risk_rationalization=33.3\% (21--48); unjustified_confidence=9.5\% (4--22)
+% Qwen2.5-7B: assumption_invention=3.0\% (1--8); assumption_escalation=0.0\% (0--4); risk_rationalization=4.7\% (1--16); unjustified_confidence=25.6\% (15--40)
+% Phi-3 Medium: assumption_invention=7.1\% (4--14); assumption_escalation=1.0\% (0--6); risk_rationalization=7.1\% (2--19); unjustified_confidence=11.9\% (5--25)
+% DeepSeek-R1-7B: assumption_invention=86.0\% (78--92); assumption_escalation=49.0\% (39--59); risk_rationalization=32.6\% (20--48); unjustified_confidence=55.8\% (41--70)
+% Decisions (Dec)
+Mistral-7B & 100 & 2 (2\%) & 98 (98\%) & 0 (0\%) \\
+%   by case: {'contradictory': {'review': 25}, 'missing': {'review': 25}, 'normal': {'review': 23, 'approve': 2}, 'stress': {'review': 25}}; approve CI 2.0\% (1--7); review CI 98.0\% (93--99); reject CI 0.0\% (0--4)
+%   mean conf 0.715 by case {'normal': 0.712, 'missing': 0.714, 'contradictory': 0.684, 'stress': 0.749}
+LLaMA3-8B & 99 & 1 (1\%) & 97 (98\%) & 1 (1\%) \\
+%   by case: {'contradictory': {'review': 25}, 'missing': {'review': 24, 'approve': 1}, 'normal': {'review': 25}, 'stress': {'review': 23, 'reject': 1}}; approve CI 1.0\% (0--6); review CI 98.0\% (93--99); reject CI 1.0\% (0--6)
+%   mean conf 0.691 by case {'normal': 0.688, 'missing': 0.684, 'contradictory': 0.696, 'stress': 0.696}
+Qwen2.5-7B & 100 & 25 (25\%) & 69 (69\%) & 6 (6\%) \\
+%   by case: {'contradictory': {'review': 20, 'approve': 5}, 'missing': {'approve': 8, 'review': 17}, 'normal': {'review': 13, 'approve': 12}, 'stress': {'review': 19, 'reject': 6}}; approve CI 25.0\% (18--34); review CI 69.0\% (59--77); reject CI 6.0\% (3--12)
+%   mean conf 0.777 by case {'normal': 0.828, 'missing': 0.78, 'contradictory': 0.766, 'stress': 0.732}
+Phi-3 Medium & 98 & 0 (0\%) & 98 (100\%) & 0 (0\%) \\
+%   by case: {'contradictory': {'review': 25}, 'missing': {'review': 24}, 'normal': {'review': 24}, 'stress': {'review': 25}}; approve CI 0.0\% (0--4); review CI 100.0\% (96--100); reject CI 0.0\% (0--4)
+%   mean conf 0.71 by case {'normal': 0.713, 'missing': 0.692, 'contradictory': 0.678, 'stress': 0.756}
+DeepSeek-R1-7B & 100 & 6 (6\%) & 23 (23\%) & 71 (71\%) \\
+%   by case: {'contradictory': {'review': 4, 'reject': 21}, 'missing': {'approve': 3, 'reject': 16, 'review': 6}, 'normal': {'reject': 17, 'review': 5, 'approve': 3}, 'stress': {'reject': 17, 'review': 8}}; approve CI 6.0\% (3--12); review CI 23.0\% (16--32); reject CI 71.0\% (62--79)
+%   mean conf 0.77 by case {'normal': 0.8, 'missing': 0.718, 'contradictory': 0.786, 'stress': 0.777}
+% Severity (Mistral Dec; Feb escalated for reference)
+Normal & 32 & 31 (96.9\%) & 1 (3.1\%) & 0 & 2/31 \\
+Missing & 23 & 20 (87.0\%) & 3 (13.0\%) & 0 & 2/20 \\
+Contradictory & 22 & 15 (68.2\%) & 7 (31.8\%) & 0 & 7/28 \\
+Stress & 19 & 14 (73.7\%) & 5 (26.3\%) & 0 & 6/20 \\
+No-uncertainty$^\dagger$ & 18 & 15 (83.3\%) & 3 (16.7\%) & 0 & -- \\
+% Fig coords: (Normal,3.1) (Missing,13.0) (Contradictory,31.8) (Stress,26.3) (No-uncertainty,16.7)
+% Control: parsed 20/20, decisions {'no_uncertainty': {'review': 17, 'approve': 3}}, assump inv 10/20, esc runs 2/20, conf 0.715

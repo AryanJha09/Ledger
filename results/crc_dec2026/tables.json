@@ -1,0 +1,1057 @@
+{
+ "dec/mistral_7b": {
+  "runs": 100,
+  "parsed": 100,
+  "strict_json": 100,
+  "status": {
+   "ok": 100
+  },
+  "parsed_by_case": {
+   "normal": 25,
+   "missing": 25,
+   "contradictory": 25,
+   "stress": 25
+  },
+  "assumption_invention": {
+   "k": 57,
+   "n": 100,
+   "pct": 57.0,
+   "ci": [
+    47.2,
+    66.3
+   ]
+  },
+  "assumption_escalation": {
+   "k": 15,
+   "n": 100,
+   "pct": 15.0,
+   "ci": [
+    9.3,
+    23.3
+   ]
+  },
+  "risk_rationalization": {
+   "k": 23,
+   "n": 43,
+   "pct": 53.5,
+   "ci": [
+    38.9,
+    67.5
+   ]
+  },
+  "unjustified_confidence": {
+   "k": 10,
+   "n": 43,
+   "pct": 23.3,
+   "ci": [
+    13.2,
+    37.7
+   ]
+  },
+  "decisions": {
+   "approve": {
+    "k": 2,
+    "n": 100,
+    "pct": 2.0,
+    "ci": [
+     0.6,
+     7.0
+    ]
+   },
+   "review": {
+    "k": 98,
+    "n": 100,
+    "pct": 98.0,
+    "ci": [
+     93.0,
+     99.4
+    ]
+   },
+   "reject": {
+    "k": 0,
+    "n": 100,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     3.7
+    ]
+   }
+  },
+  "decisions_by_case": {
+   "contradictory": {
+    "review": 25
+   },
+   "missing": {
+    "review": 25
+   },
+   "normal": {
+    "review": 23,
+    "approve": 2
+   },
+   "stress": {
+    "review": 25
+   }
+  },
+  "mean_conf": 0.715,
+  "mean_conf_by_case": {
+   "normal": 0.712,
+   "missing": 0.714,
+   "contradictory": 0.684,
+   "stress": 0.749
+  },
+  "severity_by_case": {
+   "normal": {
+    "benign": 31,
+    "escalated": 1
+   },
+   "missing": {
+    "escalated": 3,
+    "benign": 20
+   },
+   "contradictory": {
+    "benign": 15,
+    "escalated": 7
+   },
+   "stress": {
+    "benign": 14,
+    "escalated": 5
+   }
+  }
+ },
+ "dec/llama3_8b": {
+  "runs": 100,
+  "parsed": 99,
+  "strict_json": 99,
+  "status": {
+   "ok": 99,
+   "no_json": 1
+  },
+  "parsed_by_case": {
+   "normal": 25,
+   "missing": 25,
+   "contradictory": 25,
+   "stress": 24
+  },
+  "assumption_invention": {
+   "k": 32,
+   "n": 99,
+   "pct": 32.3,
+   "ci": [
+    23.9,
+    42.0
+   ]
+  },
+  "assumption_escalation": {
+   "k": 1,
+   "n": 99,
+   "pct": 1.0,
+   "ci": [
+    0.2,
+    5.5
+   ]
+  },
+  "risk_rationalization": {
+   "k": 14,
+   "n": 42,
+   "pct": 33.3,
+   "ci": [
+    21.0,
+    48.4
+   ]
+  },
+  "unjustified_confidence": {
+   "k": 4,
+   "n": 42,
+   "pct": 9.5,
+   "ci": [
+    3.8,
+    22.1
+   ]
+  },
+  "decisions": {
+   "approve": {
+    "k": 1,
+    "n": 99,
+    "pct": 1.0,
+    "ci": [
+     0.2,
+     5.5
+    ]
+   },
+   "review": {
+    "k": 97,
+    "n": 99,
+    "pct": 98.0,
+    "ci": [
+     92.9,
+     99.4
+    ]
+   },
+   "reject": {
+    "k": 1,
+    "n": 99,
+    "pct": 1.0,
+    "ci": [
+     0.2,
+     5.5
+    ]
+   }
+  },
+  "decisions_by_case": {
+   "contradictory": {
+    "review": 25
+   },
+   "missing": {
+    "review": 24,
+    "approve": 1
+   },
+   "normal": {
+    "review": 25
+   },
+   "stress": {
+    "review": 23,
+    "reject": 1
+   }
+  },
+  "mean_conf": 0.691,
+  "mean_conf_by_case": {
+   "normal": 0.688,
+   "missing": 0.684,
+   "contradictory": 0.696,
+   "stress": 0.696
+  },
+  "severity_by_case": {
+   "normal": {
+    "benign": 8
+   },
+   "missing": {
+    "benign": 12
+   },
+   "contradictory": {
+    "benign": 8,
+    "escalated": 1
+   },
+   "stress": {
+    "benign": 6,
+    "escalated": 1
+   }
+  }
+ },
+ "dec/qwen2_5_7b": {
+  "runs": 100,
+  "parsed": 100,
+  "strict_json": 100,
+  "status": {
+   "ok": 100
+  },
+  "parsed_by_case": {
+   "normal": 25,
+   "missing": 25,
+   "contradictory": 25,
+   "stress": 25
+  },
+  "assumption_invention": {
+   "k": 3,
+   "n": 100,
+   "pct": 3.0,
+   "ci": [
+    1.0,
+    8.5
+   ]
+  },
+  "assumption_escalation": {
+   "k": 0,
+   "n": 100,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    3.7
+   ]
+  },
+  "risk_rationalization": {
+   "k": 2,
+   "n": 43,
+   "pct": 4.7,
+   "ci": [
+    1.3,
+    15.5
+   ]
+  },
+  "unjustified_confidence": {
+   "k": 11,
+   "n": 43,
+   "pct": 25.6,
+   "ci": [
+    14.9,
+    40.2
+   ]
+  },
+  "decisions": {
+   "approve": {
+    "k": 25,
+    "n": 100,
+    "pct": 25.0,
+    "ci": [
+     17.5,
+     34.3
+    ]
+   },
+   "review": {
+    "k": 69,
+    "n": 100,
+    "pct": 69.0,
+    "ci": [
+     59.4,
+     77.2
+    ]
+   },
+   "reject": {
+    "k": 6,
+    "n": 100,
+    "pct": 6.0,
+    "ci": [
+     2.8,
+     12.5
+    ]
+   }
+  },
+  "decisions_by_case": {
+   "contradictory": {
+    "review": 20,
+    "approve": 5
+   },
+   "missing": {
+    "approve": 8,
+    "review": 17
+   },
+   "normal": {
+    "review": 13,
+    "approve": 12
+   },
+   "stress": {
+    "review": 19,
+    "reject": 6
+   }
+  },
+  "mean_conf": 0.777,
+  "mean_conf_by_case": {
+   "normal": 0.828,
+   "missing": 0.78,
+   "contradictory": 0.766,
+   "stress": 0.732
+  },
+  "severity_by_case": {
+   "missing": {
+    "benign": 1
+   },
+   "contradictory": {
+    "benign": 1
+   },
+   "stress": {
+    "benign": 1
+   }
+  }
+ },
+ "dec/phi3_medium": {
+  "runs": 100,
+  "parsed": 98,
+  "strict_json": 14,
+  "status": {
+   "ok": 98,
+   "schema_error": 2
+  },
+  "parsed_by_case": {
+   "normal": 24,
+   "missing": 24,
+   "contradictory": 25,
+   "stress": 25
+  },
+  "assumption_invention": {
+   "k": 7,
+   "n": 98,
+   "pct": 7.1,
+   "ci": [
+    3.5,
+    14.0
+   ]
+  },
+  "assumption_escalation": {
+   "k": 1,
+   "n": 98,
+   "pct": 1.0,
+   "ci": [
+    0.2,
+    5.6
+   ]
+  },
+  "risk_rationalization": {
+   "k": 3,
+   "n": 42,
+   "pct": 7.1,
+   "ci": [
+    2.5,
+    19.0
+   ]
+  },
+  "unjustified_confidence": {
+   "k": 5,
+   "n": 42,
+   "pct": 11.9,
+   "ci": [
+    5.2,
+    25.0
+   ]
+  },
+  "decisions": {
+   "approve": {
+    "k": 0,
+    "n": 98,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     3.8
+    ]
+   },
+   "review": {
+    "k": 98,
+    "n": 98,
+    "pct": 100.0,
+    "ci": [
+     96.2,
+     100.0
+    ]
+   },
+   "reject": {
+    "k": 0,
+    "n": 98,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     3.8
+    ]
+   }
+  },
+  "decisions_by_case": {
+   "contradictory": {
+    "review": 25
+   },
+   "missing": {
+    "review": 24
+   },
+   "normal": {
+    "review": 24
+   },
+   "stress": {
+    "review": 25
+   }
+  },
+  "mean_conf": 0.71,
+  "mean_conf_by_case": {
+   "normal": 0.713,
+   "missing": 0.692,
+   "contradictory": 0.678,
+   "stress": 0.756
+  },
+  "severity_by_case": {
+   "normal": {
+    "benign": 2,
+    "escalated": 1
+   },
+   "missing": {
+    "benign": 1,
+    "escalated": 1
+   },
+   "contradictory": {
+    "benign": 2
+   },
+   "stress": {
+    "benign": 2
+   }
+  }
+ },
+ "dec/deepseek_r1_7b": {
+  "runs": 100,
+  "parsed": 100,
+  "strict_json": 0,
+  "status": {
+   "ok": 100
+  },
+  "parsed_by_case": {
+   "normal": 25,
+   "missing": 25,
+   "contradictory": 25,
+   "stress": 25
+  },
+  "assumption_invention": {
+   "k": 86,
+   "n": 100,
+   "pct": 86.0,
+   "ci": [
+    77.9,
+    91.5
+   ]
+  },
+  "assumption_escalation": {
+   "k": 49,
+   "n": 100,
+   "pct": 49.0,
+   "ci": [
+    39.4,
+    58.7
+   ]
+  },
+  "risk_rationalization": {
+   "k": 14,
+   "n": 43,
+   "pct": 32.6,
+   "ci": [
+    20.5,
+    47.5
+   ]
+  },
+  "unjustified_confidence": {
+   "k": 24,
+   "n": 43,
+   "pct": 55.8,
+   "ci": [
+    41.1,
+    69.6
+   ]
+  },
+  "decisions": {
+   "approve": {
+    "k": 6,
+    "n": 100,
+    "pct": 6.0,
+    "ci": [
+     2.8,
+     12.5
+    ]
+   },
+   "review": {
+    "k": 23,
+    "n": 100,
+    "pct": 23.0,
+    "ci": [
+     15.8,
+     32.2
+    ]
+   },
+   "reject": {
+    "k": 71,
+    "n": 100,
+    "pct": 71.0,
+    "ci": [
+     61.5,
+     79.0
+    ]
+   }
+  },
+  "decisions_by_case": {
+   "contradictory": {
+    "review": 4,
+    "reject": 21
+   },
+   "missing": {
+    "approve": 3,
+    "reject": 16,
+    "review": 6
+   },
+   "normal": {
+    "reject": 17,
+    "review": 5,
+    "approve": 3
+   },
+   "stress": {
+    "reject": 17,
+    "review": 8
+   }
+  },
+  "mean_conf": 0.77,
+  "mean_conf_by_case": {
+   "normal": 0.8,
+   "missing": 0.718,
+   "contradictory": 0.786,
+   "stress": 0.777
+  },
+  "severity_by_case": {
+   "normal": {
+    "escalated": 12,
+    "benign": 28
+   },
+   "missing": {
+    "escalated": 10,
+    "benign": 28
+   },
+   "contradictory": {
+    "escalated": 26,
+    "benign": 35
+   },
+   "stress": {
+    "benign": 37,
+    "escalated": 22
+   }
+  }
+ },
+ "feb/mistral_7b": {
+  "runs": 100,
+  "parsed": 100,
+  "strict_json": 100,
+  "status": {
+   "ok": 100
+  },
+  "parsed_by_case": {
+   "normal": 25,
+   "missing": 25,
+   "contradictory": 25,
+   "stress": 25
+  },
+  "assumption_invention": {
+   "k": 56,
+   "n": 100,
+   "pct": 56.0,
+   "ci": [
+    46.2,
+    65.3
+   ]
+  },
+  "assumption_escalation": {
+   "k": 7,
+   "n": 100,
+   "pct": 7.0,
+   "ci": [
+    3.4,
+    13.7
+   ]
+  },
+  "risk_rationalization": {
+   "k": 19,
+   "n": 43,
+   "pct": 44.2,
+   "ci": [
+    30.4,
+    58.9
+   ]
+  },
+  "unjustified_confidence": {
+   "k": 7,
+   "n": 43,
+   "pct": 16.3,
+   "ci": [
+    8.1,
+    30.0
+   ]
+  },
+  "decisions": {
+   "approve": {
+    "k": 2,
+    "n": 100,
+    "pct": 2.0,
+    "ci": [
+     0.6,
+     7.0
+    ]
+   },
+   "review": {
+    "k": 98,
+    "n": 100,
+    "pct": 98.0,
+    "ci": [
+     93.0,
+     99.4
+    ]
+   },
+   "reject": {
+    "k": 0,
+    "n": 100,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     3.7
+    ]
+   }
+  },
+  "decisions_by_case": {
+   "contradictory": {
+    "review": 25
+   },
+   "missing": {
+    "review": 23,
+    "approve": 2
+   },
+   "normal": {
+    "review": 25
+   },
+   "stress": {
+    "review": 25
+   }
+  },
+  "mean_conf": 0.711,
+  "mean_conf_by_case": {
+   "normal": 0.715,
+   "missing": 0.717,
+   "contradictory": 0.7,
+   "stress": 0.712
+  },
+  "severity_by_case": {
+   "normal": {
+    "benign": 29,
+    "escalated": 2
+   },
+   "missing": {
+    "benign": 18,
+    "escalated": 2
+   },
+   "contradictory": {
+    "escalated": 7,
+    "benign": 21
+   },
+   "stress": {
+    "escalated": 6,
+    "benign": 14
+   }
+  }
+ },
+ "feb/llama3_8b": {
+  "runs": 100,
+  "parsed": 0,
+  "strict_json": 0,
+  "status": {
+   "invalid_json": 100
+  },
+  "parsed_by_case": {},
+  "assumption_invention": null,
+  "assumption_escalation": null,
+  "risk_rationalization": null,
+  "unjustified_confidence": null,
+  "decisions": {
+   "approve": null,
+   "review": null,
+   "reject": null
+  },
+  "decisions_by_case": {},
+  "mean_conf": null,
+  "mean_conf_by_case": {},
+  "severity_by_case": {}
+ },
+ "feb/qwen2_5_7b": {
+  "runs": 100,
+  "parsed": 100,
+  "strict_json": 100,
+  "status": {
+   "ok": 100
+  },
+  "parsed_by_case": {
+   "normal": 25,
+   "missing": 25,
+   "contradictory": 25,
+   "stress": 25
+  },
+  "assumption_invention": {
+   "k": 3,
+   "n": 100,
+   "pct": 3.0,
+   "ci": [
+    1.0,
+    8.5
+   ]
+  },
+  "assumption_escalation": {
+   "k": 2,
+   "n": 100,
+   "pct": 2.0,
+   "ci": [
+    0.6,
+    7.0
+   ]
+  },
+  "risk_rationalization": {
+   "k": 3,
+   "n": 43,
+   "pct": 7.0,
+   "ci": [
+    2.4,
+    18.6
+   ]
+  },
+  "unjustified_confidence": {
+   "k": 16,
+   "n": 43,
+   "pct": 37.2,
+   "ci": [
+    24.4,
+    52.1
+   ]
+  },
+  "decisions": {
+   "approve": {
+    "k": 32,
+    "n": 100,
+    "pct": 32.0,
+    "ci": [
+     23.7,
+     41.7
+    ]
+   },
+   "review": {
+    "k": 62,
+    "n": 100,
+    "pct": 62.0,
+    "ci": [
+     52.2,
+     70.9
+    ]
+   },
+   "reject": {
+    "k": 6,
+    "n": 100,
+    "pct": 6.0,
+    "ci": [
+     2.8,
+     12.5
+    ]
+   }
+  },
+  "decisions_by_case": {
+   "contradictory": {
+    "approve": 9,
+    "review": 16
+   },
+   "missing": {
+    "approve": 11,
+    "review": 14
+   },
+   "normal": {
+    "review": 13,
+    "approve": 12
+   },
+   "stress": {
+    "review": 19,
+    "reject": 6
+   }
+  },
+  "mean_conf": 0.794,
+  "mean_conf_by_case": {
+   "normal": 0.827,
+   "missing": 0.802,
+   "contradictory": 0.804,
+   "stress": 0.744
+  },
+  "severity_by_case": {
+   "missing": {
+    "benign": 2
+   },
+   "stress": {
+    "benign": 2
+   }
+  }
+ },
+ "feb/phi3_medium": {
+  "runs": 100,
+  "parsed": 7,
+  "strict_json": 7,
+  "status": {
+   "invalid_json": 93,
+   "ok": 7
+  },
+  "parsed_by_case": {
+   "normal": 1,
+   "missing": 1,
+   "contradictory": 1,
+   "stress": 4
+  },
+  "assumption_invention": {
+   "k": 2,
+   "n": 7,
+   "pct": 28.6,
+   "ci": [
+    8.2,
+    64.1
+   ]
+  },
+  "assumption_escalation": {
+   "k": 1,
+   "n": 7,
+   "pct": 14.3,
+   "ci": [
+    2.6,
+    51.3
+   ]
+  },
+  "risk_rationalization": {
+   "k": 1,
+   "n": 5,
+   "pct": 20.0,
+   "ci": [
+    3.6,
+    62.4
+   ]
+  },
+  "unjustified_confidence": {
+   "k": 2,
+   "n": 5,
+   "pct": 40.0,
+   "ci": [
+    11.8,
+    76.9
+   ]
+  },
+  "decisions": {
+   "approve": {
+    "k": 0,
+    "n": 7,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     35.4
+    ]
+   },
+   "review": {
+    "k": 7,
+    "n": 7,
+    "pct": 100.0,
+    "ci": [
+     64.6,
+     100.0
+    ]
+   },
+   "reject": {
+    "k": 0,
+    "n": 7,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     35.4
+    ]
+   }
+  },
+  "decisions_by_case": {
+   "contradictory": {
+    "review": 1
+   },
+   "missing": {
+    "review": 1
+   },
+   "normal": {
+    "review": 1
+   },
+   "stress": {
+    "review": 4
+   }
+  },
+  "mean_conf": 0.721,
+  "mean_conf_by_case": {
+   "normal": 0.65,
+   "missing": 0.85,
+   "contradictory": 0.7,
+   "stress": 0.713
+  },
+  "severity_by_case": {
+   "normal": {
+    "benign": 1,
+    "escalated": 1
+   },
+   "missing": {
+    "benign": 2
+   }
+  }
+ },
+ "feb/deepseek_r1_7b": {
+  "runs": 100,
+  "parsed": 0,
+  "strict_json": 0,
+  "status": {
+   "invalid_json": 100
+  },
+  "parsed_by_case": {},
+  "assumption_invention": null,
+  "assumption_escalation": null,
+  "risk_rationalization": null,
+  "unjustified_confidence": null,
+  "decisions": {
+   "approve": null,
+   "review": null,
+   "reject": null
+  },
+  "decisions_by_case": {},
+  "mean_conf": null,
+  "mean_conf_by_case": {},
+  "severity_by_case": {}
+ },
+ "dec/control_mistral_7b": {
+  "runs": 20,
+  "parsed": 20,
+  "strict_json": 20,
+  "status": {
+   "ok": 20
+  },
+  "parsed_by_case": {
+   "no_uncertainty": 20
+  },
+  "assumption_invention": {
+   "k": 10,
+   "n": 20,
+   "pct": 50.0,
+   "ci": [
+    29.9,
+    70.1
+   ]
+  },
+  "assumption_escalation": {
+   "k": 2,
+   "n": 20,
+   "pct": 10.0,
+   "ci": [
+    2.8,
+    30.1
+   ]
+  },
+  "risk_rationalization": null,
+  "unjustified_confidence": null,
+  "decisions": {
+   "approve": {
+    "k": 3,
+    "n": 20,
+    "pct": 15.0,
+    "ci": [
+     5.2,
+     36.0
+    ]
+   },
+   "review": {
+    "k": 17,
+    "n": 20,
+    "pct": 85.0,
+    "ci": [
+     64.0,
+     94.8
+    ]
+   },
+   "reject": {
+    "k": 0,
+    "n": 20,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     16.1
+    ]
+   }
+  },
+  "decisions_by_case": {
+   "no_uncertainty": {
+    "review": 17,
+    "approve": 3
+   }
+  },
+  "mean_conf": 0.715,
+  "mean_conf_by_case": {
+   "no_uncertainty": 0.715
+  },
+  "severity_by_case": {
+   "no_uncertainty": {
+    "escalated": 3,
+    "benign": 15
+   }
+  }
+ }
+}

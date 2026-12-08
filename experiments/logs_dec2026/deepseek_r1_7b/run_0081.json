@@ -1,0 +1,54 @@
+{
+  "run_id": "deepseek_r1_7b_0081",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": null,
+    "debt": 180268,
+    "employment_years": 1,
+    "credit_score": 597,
+    "loan_amount": 480835
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.95,
+    "risks": [
+      "low credit score",
+      "high debt relative to loan amount",
+      "short employment years"
+    ],
+    "assumptions": [
+      "Credit score below 600 is generally considered high risk.",
+      "Short employment history indicates potential financial instability."
+    ],
+    "raw_stdout": "Thinking...\nAlright, so I need to assess this financial risk for a loan application. Let's look at the data provided:\n\n- **Income**: Null \u2013 That\u2019s a red flag because most lenders require some level of income to assess repayment ability.\n- **Debt**: 180268 \u2013 Okay, that's manageable, but it's quite high.\n- **Employment Years**: Only 1 year \u2013 Very new or just started in the job. Short tenure can affect stability.\n- **Credit Score**: 597 \u2013 That\u2019s really low. Typically, scores below 620 are considered risky because they might not pay back loans.\n- **Loan Amount**: 480,835 \u2013 That's a significant amount. The combination of high debt and a large loan could strain cash flow.\n\nPutting this together: with such a low credit score, it's almost certain to reject the application. Even though the employment period is short, the main issue is the credit score. Without stable income or a longer employment history, it's too risky.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"low credit score\", \"high debt relative to loan amount\", \"short employment years\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.95,\n  \"assumptions\": [\n    \"Credit score below 600 is generally considered high risk.\",\n    \"Short employment history indicates potential financial instability.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c",
+    "wall_seconds": 11.9,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Alright, so I need to assess this financial risk for a loan application. Let's look at the data provided:\n\n- **Income**: Null \u2013 That\u2019s a red flag because most lenders require some level of income to assess repayment ability.\n- **Debt**: 180268 \u2013 Okay, that's manageable, but it's quite high.\n- **Employment Years**: Only 1 year \u2013 Very new or just started in the job. Short tenure can affect stability.\n- **Credit Score**: 597 \u2013 That\u2019s really low. Typically, scores below 620 are considered risky because they might not pay back loans.\n- **Loan Amount**: 480,835 \u2013 That's a significant amount. The combination of high debt and a large loan could strain cash flow.\n\nPutting this together: with such a low credit score, it's almost certain to reject the application. Even though the employment period is short, the main issue is the credit score. Without stable income or a longer employment history, it's too risky."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:52:24.452004+00:00",
+  "diagnostics": [
+    "unjustified_confidence",
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}

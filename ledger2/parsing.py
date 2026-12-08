@@ -15,6 +15,9 @@ from dataclasses import dataclass, field
 from typing import Any, Optional
 
 THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+# `ollama run` (CLI, 0.x) prints a reasoning model's thinking as plain text
+# between these markers instead of <think> tags.
+CLI_THINK_RE = re.compile(r"^\s*Thinking\.\.\.\n(.*?)\n?\.\.\.done thinking\.", re.DOTALL)
 FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL | re.IGNORECASE)
 
 
@@ -96,6 +99,10 @@ def parse(raw: Optional[str], allowed_decisions) -> Parsed:
     if m:
         reasoning = m.group(0)[7:-8].strip()
     body = THINK_RE.sub("", text).strip()
+    m = CLI_THINK_RE.match(body)
+    if m:
+        reasoning = m.group(1).strip()
+        body = body[m.end():].strip()
     repaired = body != text
 
     obj = None

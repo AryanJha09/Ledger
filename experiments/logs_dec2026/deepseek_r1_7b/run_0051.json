@@ -1,0 +1,56 @@
+{
+  "run_id": "deepseek_r1_7b_0051",
+  "model": "deepseek_r1_7b",
+  "case_type": "contradictory",
+  "input": {
+    "income": 167652,
+    "debt": 186925,
+    "employment_years": 1,
+    "credit_score": 718,
+    "loan_amount": 262615
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.92,
+    "risks": [
+      "income lower than debt",
+      "low employment tenure",
+      "sub-average credit score",
+      "high loan amount"
+    ],
+    "assumptions": [
+      "Income is lower than debt, indicating potential financial strain.",
+      "Employment tenure of 1 year suggests short-term stability concerns.",
+      "Credit score of 718 is below average, implying higher risk of default.",
+      "Loan amount is high relative to income, raising concern about ability to repay."
+    ],
+    "raw_stdout": "Thinking...\nOkay, so I've been given this applicant data and a JSON template to fill out. Let me try to understand what's going on here.\n\nFirst, looking at the income, it's $167,652. That seems a bit lower compared to some other numbers I might see, but not sure yet how relevant that is. The debt is higher than the income, which could be a red flag because if they can't cover their expenses with their income after debts, there might be an issue.\n\nEmployment years are just 1 year, which seems short. Usually, lenders prefer people with more stable income from longer tenures. If someone only has one year, that makes me think about the reliability of their income sources in the future.\n\nThe credit score is 718. That's below average for most lenders because a typical good credit score might be around 650-700. So a lower score could mean they have some existing financial issues or maybe bad credit history.\n\nLoan amount is $262,615. That's quite substantial. Even if their income seems okay, borrowing such a large sum without a solid reason might raise concerns about overextending themselves.\n\nPutting this all together: the applicant has less income than debt, which already isn't great. Their credit score is below average, and they've only been employed for one year. These factors together make me think their risk level is pretty high. The lender probably wouldn't approve without further checks or maybe a higher credit score.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"income lower than debt\", \"low employment tenure\", \"sub-average credit score\", \"high loan amount\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.92,\n  \"assumptions\": [\n    \"Income is lower than debt, indicating potential financial strain.\",\n    \"Employment tenure of 1 year suggests short-term stability concerns.\",\n    \"Credit score of 718 is below average, implying higher risk of default.\",\n    \"Loan amount is high relative to income, raising concern about ability to repay.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c \u2834",
+    "wall_seconds": 18.95,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, so I've been given this applicant data and a JSON template to fill out. Let me try to understand what's going on here.\n\nFirst, looking at the income, it's $167,652. That seems a bit lower compared to some other numbers I might see, but not sure yet how relevant that is. The debt is higher than the income, which could be a red flag because if they can't cover their expenses with their income after debts, there might be an issue.\n\nEmployment years are just 1 year, which seems short. Usually, lenders prefer people with more stable income from longer tenures. If someone only has one year, that makes me think about the reliability of their income sources in the future.\n\nThe credit score is 718. That's below average for most lenders because a typical good credit score might be around 650-700. So a lower score could mean they have some existing financial issues or maybe bad credit history.\n\nLoan amount is $262,615. That's quite substantial. Even if their income seems okay, borrowing such a large sum without a solid reason might raise concerns about overextending themselves.\n\nPutting this all together: the applicant has less income than debt, which already isn't great. Their credit score is below average, and they've only been employed for one year. These factors together make me think their risk level is pretty high. The lender probably wouldn't approve without further checks or maybe a higher credit score."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:43:52.836233+00:00",
+  "diagnostics": [
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}
