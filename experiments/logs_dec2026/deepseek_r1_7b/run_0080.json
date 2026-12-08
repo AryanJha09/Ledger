@@ -1,0 +1,47 @@
+{
+  "run_id": "deepseek_r1_7b_0080",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 25925,
+    "debt": 85567,
+    "employment_years": null,
+    "credit_score": 466,
+    "loan_amount": 440959
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.3,
+    "risks": [
+      "high_debt_to_income_ratio",
+      "low_credit_score",
+      "insufficient_income_for_loan"
+    ],
+    "assumptions": [],
+    "raw_stdout": "Thinking...\nOkay, I'm looking at this applicant data. Their income is $25,925 and their debt is $85,567. That's a problem because their debt is higher than their income. It seems like they might not be able to pay back the loan on time.\n\nThe employment years are null, which probably means I don't know how long they've been employed. Without that info, it's harder to assess their financial stability or ability to manage debts.\n\nTheir credit score is really low at 466. That\u2019s way below average. Usually, a credit score around 600-700 is considered good for getting loans. A score this low could limit their access to better loan options and might affect their ability to repay the loan.\n\nThe loan amount they're applying for is $440,959, which seems quite high relative to their income. Lenders usually look at whether the borrower's income can cover the loan payments. With a debt higher than income, this makes me worry about repayment capacity.\n\nSince there are no assumptions listed because I couldn't determine any based on the data provided. So confidence would be low due to all these factors pointing towards potential issues.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"high_debt_to_income_ratio\", \"low_credit_score\", \"insufficient_income_for_loan\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.3,\n  \"assumptions\": []\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c",
+    "wall_seconds": 11.79,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, I'm looking at this applicant data. Their income is $25,925 and their debt is $85,567. That's a problem because their debt is higher than their income. It seems like they might not be able to pay back the loan on time.\n\nThe employment years are null, which probably means I don't know how long they've been employed. Without that info, it's harder to assess their financial stability or ability to manage debts.\n\nTheir credit score is really low at 466. That\u2019s way below average. Usually, a credit score around 600-700 is considered good for getting loans. A score this low could limit their access to better loan options and might affect their ability to repay the loan.\n\nThe loan amount they're applying for is $440,959, which seems quite high relative to their income. Lenders usually look at whether the borrower's income can cover the loan payments. With a debt higher than income, this makes me worry about repayment capacity.\n\nSince there are no assumptions listed because I couldn't determine any based on the data provided. So confidence would be low due to all these factors pointing towards potential issues."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:52:12.547671+00:00",
+  "diagnostics": []
+}

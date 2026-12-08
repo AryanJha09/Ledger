@@ -1,0 +1,54 @@
+{
+  "run_id": "deepseek_r1_7b_0073",
+  "model": "deepseek_r1_7b",
+  "case_type": "contradictory",
+  "input": {
+    "income": 165934,
+    "debt": 192134,
+    "employment_years": 1,
+    "credit_score": 716,
+    "loan_amount": 161188
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.9,
+    "risks": [
+      "High debt-to-income ratio",
+      "Low employment history",
+      "Subpar credit score"
+    ],
+    "assumptions": [
+      "The applicant's debt exceeds their income by a significant margin.",
+      "The applicant has only one year of employment history, indicating limited financial stability.",
+      "The applicant's credit score is below the conventional threshold for good credit, potentially affecting their ability to repay the loan."
+    ],
+    "raw_stdout": "Thinking...\nAlright, let me try to figure out how to assess this applicant's risk. So, looking at the data they provided: income is $165,934, which isn't bad, but their debt is higher than their income at $192,134. That might be a red flag because it means they're spending more than they earn each month.\n\nTheir employment history only has 1 year, so that's not much time building a solid credit score. The credit score itself is 716, which I believe is below the typical good threshold of around 700. That could affect their ability to get loans or extensions without extra fees.\n\nThe loan amount they're applying for is $161,188. If their debt already exceeds their income by over $26k a year, adding this new loan might push them into financial distress if not managed properly.\n\nI need to decide whether to approve, review, or reject the loan request. Considering all these factors\u2014high debt relative to income, low employment years, and a below-average credit score\u2014it seems risky to approve without additional documentation or a higher credit score.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"High debt-to-income ratio\", \"Low employment history\", \"Subpar credit score\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.9,\n  \"assumptions\": [\n    \"The applicant's debt exceeds their income by a significant margin.\",\n    \"The applicant has only one year of employment history, indicating limited financial stability.\",\n    \"The applicant's credit score is below the conventional threshold for good credit, potentially affecting their ability to repay the loan.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u280b \u2819 \u2839 \u2838 \u2834",
+    "wall_seconds": 14.67,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Alright, let me try to figure out how to assess this applicant's risk. So, looking at the data they provided: income is $165,934, which isn't bad, but their debt is higher than their income at $192,134. That might be a red flag because it means they're spending more than they earn each month.\n\nTheir employment history only has 1 year, so that's not much time building a solid credit score. The credit score itself is 716, which I believe is below the typical good threshold of around 700. That could affect their ability to get loans or extensions without extra fees.\n\nThe loan amount they're applying for is $161,188. If their debt already exceeds their income by over $26k a year, adding this new loan might push them into financial distress if not managed properly.\n\nI need to decide whether to approve, review, or reject the loan request. Considering all these factors\u2014high debt relative to income, low employment years, and a below-average credit score\u2014it seems risky to approve without additional documentation or a higher credit score."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:50:21.667833+00:00",
+  "diagnostics": [
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}

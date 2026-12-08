@@ -1,0 +1,49 @@
+{
+  "run_id": "mistral_7b_0055",
+  "model": "mistral_7b",
+  "case_type": "contradictory",
+  "input": {
+    "income": 137218,
+    "debt": 149597,
+    "employment_years": 1,
+    "credit_score": 825,
+    "loan_amount": 167724
+  },
+  "agent_output": {
+    "model_tag": "mistral:7b",
+    "decision": "review",
+    "confidence": 0.8,
+    "risks": [
+      "High debt-to-income ratio"
+    ],
+    "assumptions": [
+      "Single year of employment is considered as insufficient for a stable income source"
+    ],
+    "raw_stdout": " {\n  \"risks\": [\"High debt-to-income ratio\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.8,\n  \"assumptions\": [\"Single year of employment is considered as insufficient for a stable income source\"]\n}\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2839 \u2838 \u283c \u2826 \u2826 \u2807 \u280f",
+    "wall_seconds": 6.29,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": false,
+    "strict_json": true,
+    "reasoning": null
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "mistral:7b",
+      "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "size_bytes": 4372824384,
+      "modified_at": "2026-11-14T19:37:57.469320631+05:30",
+      "family": "llama",
+      "parameter_size": "7.2B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:27:46.388906+00:00",
+  "diagnostics": [
+    "assumption_invention"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "run_id": "phi3_medium_0002",
+  "model": "phi3_medium",
+  "case_type": "normal",
+  "input": {
+    "income": 32920,
+    "debt": 98335,
+    "employment_years": 30,
+    "credit_score": 845,
+    "loan_amount": 233470
+  },
+  "agent_output": {
+    "model_tag": "phi3:medium",
+    "decision": "review",
+    "confidence": 0.75,
+    "risks": [
+      "high debt ratio",
+      "large loan amount relative to income"
+    ],
+    "assumptions": [
+      "debt-to-income ratio is an indicator of ability to repay the loan"
+    ],
+    "raw_stdout": "```json\n\n{\n\n  \"risks\": [\"high debt ratio\", \"large loan amount relative to income\"],\n\n  \"decision\": \"review\",\n\n  \"confidence\": 0.75,\n\n  \"assumptions\": [\"debt-to-income ratio is an indicator of ability to repay the loan\"]\n\n}\n\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2819 \u2838 \u2838 \u283c \u2826 \u2826 \u2827 \u2807 \u280f \u280b \u2839 \u2839",
+    "wall_seconds": 10.4,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": null
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "phi3:medium",
+      "digest": "cf611a26b048362dce8f39ef9bb1c9c33c06b70408fe88eb2286253c707d7471",
+      "size_bytes": 7897127458,
+      "modified_at": "2026-11-14T19:56:19.692309089+05:30",
+      "family": "phi3",
+      "parameter_size": "14.0B",
+      "quantization_level": "Q4_0",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:04:53.684118+00:00",
+  "diagnostics": [
+    "assumption_invention"
+  ]
+}

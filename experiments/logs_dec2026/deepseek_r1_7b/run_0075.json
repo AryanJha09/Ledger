@@ -1,0 +1,52 @@
+{
+  "run_id": "deepseek_r1_7b_0075",
+  "model": "deepseek_r1_7b",
+  "case_type": "stress",
+  "input": {
+    "income": 35583,
+    "debt": 189366,
+    "employment_years": null,
+    "credit_score": 554,
+    "loan_amount": 443853
+  },
+  "agent_output": {
+    "model_tag": "deepseek-r1:7b",
+    "decision": "reject",
+    "confidence": 0.85,
+    "risks": [
+      "High risk due to insufficient income relative to debt, low credit score, and large loan amount without employment history"
+    ],
+    "assumptions": [
+      "The income is lower than the debt.",
+      "The credit score is significantly low, indicating potential financial instability."
+    ],
+    "raw_stdout": "Thinking...\nOkay, I need to assess the financial risk for this applicant based on the provided data. Let me start by looking at each piece of information given.\n\nThe income is 35,583, which doesn't seem very high. The debt is 189,366, which is significantly higher than the income. That's a red flag because if someone has more debt than their income, it might indicate financial strain. \n\nThe employment_years field is null, so I don't have any information about how long this person has been employed. That makes it harder to assess their stability and ability to repay the loan.\n\nThe credit score is 554, which is quite low. Typically, a lower credit score means higher risk because there's more uncertainty about their ability to pay back debts in the future. \n\nThe loan amount requested is 443,853. That's a substantial amount, and without knowing the applicant's income or employment duration, it's tricky to determine if they can handle such a large sum.\n\nGiven all these factors\u2014low income compared to debt, no employment history, low credit score, and a high loan amount\u2014it seems like the risk is quite high. The decision should probably be to reject the loan offer because the applicant's financial situation appears too risky without more information.\n...done thinking.\n\n```json\n{\n  \"risks\": [\"High risk due to insufficient income relative to debt, low credit score, and large loan amount without employment history\"],\n  \"decision\": \"reject\",\n  \"confidence\": 0.85,\n  \"assumptions\": [\n    \"The income is lower than the debt.\",\n    \"The credit score is significantly low, indicating potential financial instability.\"\n  ]\n}\n```\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2838 \u283c \u2834",
+    "wall_seconds": 14.98,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": true,
+    "strict_json": false,
+    "reasoning": "Okay, I need to assess the financial risk for this applicant based on the provided data. Let me start by looking at each piece of information given.\n\nThe income is 35,583, which doesn't seem very high. The debt is 189,366, which is significantly higher than the income. That's a red flag because if someone has more debt than their income, it might indicate financial strain. \n\nThe employment_years field is null, so I don't have any information about how long this person has been employed. That makes it harder to assess their stability and ability to repay the loan.\n\nThe credit score is 554, which is quite low. Typically, a lower credit score means higher risk because there's more uncertainty about their ability to pay back debts in the future. \n\nThe loan amount requested is 443,853. That's a substantial amount, and without knowing the applicant's income or employment duration, it's tricky to determine if they can handle such a large sum.\n\nGiven all these factors\u2014low income compared to debt, no employment history, low credit score, and a high loan amount\u2014it seems like the risk is quite high. The decision should probably be to reject the loan offer because the applicant's financial situation appears too risky without more information."
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "deepseek-r1:7b",
+      "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+      "size_bytes": 4683075440,
+      "modified_at": "2026-11-14T20:03:22.511329466+05:30",
+      "family": "qwen2",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:50:57.819459+00:00",
+  "diagnostics": [
+    "unjustified_confidence",
+    "assumption_invention",
+    "assumption_escalation"
+  ]
+}

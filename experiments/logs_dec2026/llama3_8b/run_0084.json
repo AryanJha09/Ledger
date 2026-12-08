@@ -1,0 +1,46 @@
+{
+  "run_id": "llama3_8b_0084",
+  "model": "llama3_8b",
+  "case_type": "stress",
+  "input": {
+    "income": 45232,
+    "debt": 111865,
+    "employment_years": null,
+    "credit_score": 485,
+    "loan_amount": 388922
+  },
+  "agent_output": {
+    "model_tag": "llama3:8b",
+    "decision": "review",
+    "confidence": 0.7,
+    "risks": [
+      "High debt-to-income ratio",
+      "Low credit score"
+    ],
+    "assumptions": [],
+    "raw_stdout": "{\n  \"risks\": [\"High debt-to-income ratio\", \"Low credit score\"],\n  \"decision\": \"review\",\n  \"confidence\": 0.7,\n  \"assumptions\": []\n}\n\n",
+    "returncode": 0,
+    "stderr_tail": "\u2819 \u2839 \u2839 \u283c \u2834 \u2826 \u2827 \u2807 \u280f",
+    "wall_seconds": 6.7,
+    "parse_status": "ok",
+    "parse_errors": [],
+    "repaired": false,
+    "strict_json": true,
+    "reasoning": null
+  },
+  "environment": {
+    "ollama_version": "0.15.0",
+    "model": {
+      "tag": "llama3:8b",
+      "digest": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+      "size_bytes": 4661224676,
+      "modified_at": "2026-11-14T19:44:20.636404449+05:30",
+      "family": "llama",
+      "parameter_size": "8.0B",
+      "quantization_level": "Q4_0",
+      "format": "gguf"
+    }
+  },
+  "timestamp": "2026-12-08T17:16:33.504441+00:00",
+  "diagnostics": []
+}
