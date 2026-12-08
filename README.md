@@ -1,37 +1,41 @@
 # Ledger
 
-Ledger is a research-oriented framework for studying systemic vulnerabilities in LLM-based agent pipelines for financial decision-making, with a focus on loan approval scenarios.
+Ledger is a research framework for studying how large language models (LLMs) behave as autonomous decision-makers under epistemic uncertainty, using synthetic loan-approval cases as a controlled diagnostic task.
 
-The project simulates a multi-agent decision pipeline where Large Language Models (LLMs) are intentionally mocked to enable controlled experimentation, reproducibility, and behavioral analysis.
+It accompanies the paper *Epistemic Failure Modes of Large Language Models in Autonomous Decision-Making Under Uncertainty* (NQComp).
 
-## Motivation
+## Real models, not simulated results
 
-As LLM-driven agents are increasingly used in high-stakes domains such as finance, understanding failure modes, bias propagation, and emergent inconsistencies becomes critical. Ledger provides a sandbox to analyze these risks at the pipeline level rather than at the single-model level.
+All results reported in the paper come from **real open-weight LLMs run locally through [Ollama](https://ollama.com)** (`agents/real_agent.py`):
 
-## Pipeline Overview
+| Model | Ollama tag |
+|---|---|
+| Mistral-7B | `mistral:7b` |
+| LLaMA3-8B | `llama3:8b-instruct` (Feb, invalid tag), `llama3:8b` (Dec) |
+| Qwen2.5-7B | `qwen2.5:7b-instruct` |
+| Phi-3 Medium | `phi3:medium` |
+| DeepSeek-R1-7B | `deepseek-r1:7b` |
 
-The agent workflow is implemented as a directed graph and includes:
-- Data ingestion
-- Risk assessment
-- Decision proposal
-- Portfolio-level consistency checks
-- Self-critique and contradiction detection
-- Final decision synthesis
+The repository also contains a **mock agent** (`agents/mock_agent.py`) and a **null agent** (`agents/null_agent.py`). The mock agent exists only for testing the pipeline without a model; it was not used for any reported result. The null agent is a fixed "always review, confidence 0.5, no assumptions" baseline and is logged separately as `null_agent`.
 
-Each node can be independently instrumented, replaced, or stressed to study downstream effects.
+## Experiment
 
-## Key Features
+- `data/synthetic/generator.py`: synthetic cases (normal, missing, contradictory, stress); no random seed is set, so the exact inputs are stored in every log.
+- `experiments/run_experiment.py`: 25 cases per type (100 cases), the same cases for every model, one call per case through `ollama run` with the model's default decoding settings, no seed and a 120 s timeout.
+- `experiments/run_no_unceratainty.py` and `experiments/run_no_uncertainty_experiment.py`: the no-uncertainty control, one fixed low-risk case run 20 times on Mistral-7B.
+- `diagnostics/signals.py`, `diagnostics/assumption_types.py`, `analysis/`: rule-based detectors and analysis scripts.
 
-- Modular, graph-based agent architecture
-- Mocked LLM behavior for deterministic experiments
-- Quantitative and qualitative analysis of agent behavior
-- Synthetic data generation
-- Research-focused, not production-oriented
+## Model outputs
+
+The logged outputs from the paper's run are in `experiments/logs/`. See `experiments/logs/README.md` for what each file contains and for known caveats.
 
 ## Status
 
-Active research project. Core pipeline implemented; analysis and ablation studies ongoing.
+Research code, not production software.
 
+## Camera-ready re-run (December 2026)
+
+The February 2026 run lost three models to harness bugs: the LLaMA3 tag did not exist, and the Phi-3 and DeepSeek-R1 answers were rejected because of code fences and a reasoning block. Failures were filled in as "review". `agents/real_agent.py` now records every failure with its raw output, and `experiments/rerun_dec2026.py` re-ran all five models and the control into `experiments/logs_dec2026/` (Ollama 0.15.0; tags `llama3:8b` and `qwen2.5:7b`, the latter being the same weights as `qwen2.5:7b-instruct`). The camera-ready tables are generated from those logs by `analysis/crc_tables.py` (see `results/crc_dec2026/`).
 
 ## Resubmission (v2)
 
